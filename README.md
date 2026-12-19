@@ -35,7 +35,7 @@
 
 Conçu et développé par **Junior Wandji**, étudiant en génie informatique à l'Université Laval, à Québec. Jwangenda est d'abord mon outil personnel d'organisation — je l'utilise chaque jour pour mes études et mes projets.
 
-**Tu veux un site comme ça pour ton commerce ?** Un site vitrine rapide, bilingue et facile à utiliser pour tes clients : écris-moi à [wandjij00@gmail.com](mailto:wandjij00@gmail.com) ou sur [WhatsApp](https://wa.me/14185075656).
+**Tu veux un site comme ça pour ton commerce ?** Un site vitrine rapide, bilingue et facile à utiliser pour tes clients : écris-moi à [jwandji498@gmail.com](mailto:jwandji498@gmail.com) ou sur [WhatsApp](https://wa.me/14185075656).
 
 ---
 
@@ -45,6 +45,6 @@ Conçu et développé par **Junior Wandji**, étudiant en génie informatique à
 
 👉 **[Try the app](https://jwandji498-beep.github.io/Jwangenda/)** — tap **"👀 See it with sample data"** to explore a fully populated demo; your real data is restored untouched when you exit.
 
-Built by **Junior Wandji**, computer engineering student at Université Laval, Quebec City. Want a website like this for your business? [wandjij00@gmail.com](mailto:wandjij00@gmail.com) · [WhatsApp](https://wa.me/14185075656)
+Built by **Junior Wandji**, computer engineering student at Université Laval, Quebec City. Want a website like this for your business? [jwandji498@gmail.com](mailto:jwandji498@gmail.com) · [WhatsApp](https://wa.me/14185075656)
 
 © Junior Wandji — Québec, Canada. Tous droits réservés / All rights reserved.
