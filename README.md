@@ -12,7 +12,7 @@
 
 ## Ce que ça fait
 
-- 🎓 **Profil étudiant** — calendrier mois/semaine, devoirs, examens avec compte à rebours, emploi du temps, matières, notes et moyennes (en % ou /20) avec simulateur « quelle note me faut-il ? », révisions, fiches question/réponse, absences, badges et XP.
+- 🎓 **Profil étudiant** — calendrier mois/semaine, devoirs, examens avec compte à rebours, emploi du temps, matières, notes et moyennes (en % ou /20) avec simulateur « quelle note me faut-il ? », révisions, fiches question/réponse à **répétition espacée** (session du jour, intervalles automatiques type Anki), absences, badges et XP.
 - 💼 **Profil pro** — projets avec étapes et progression, dépenses par catégorie (devise au choix, **CAD par défaut**), contacts, pointeuse entrée/sortie (quarts de nuit acceptés), objectifs chiffrés.
 - 🍅 **Pomodoro** configurable — son, vibration, anneau de progression, statistiques par matière.
 - 🌐 **Entièrement bilingue** français / anglais, bascule instantanée.
@@ -41,7 +41,7 @@ Conçu et développé par **Junior Wandji**, étudiant en génie informatique à
 
 ## English
 
-**Jwangenda** is a free, bilingual, privacy-first organizer for students and professionals: calendar, homework, exams, grades, flashcards, projects, expenses, contacts, time clock and Pomodoro — in a single web app, with no account and no server. Your data never leaves your device.
+**Jwangenda** is a free, bilingual, privacy-first organizer for students and professionals: calendar, homework, exams, grades, flashcards with **spaced repetition** (daily review session, automatic Anki-style intervals), projects, expenses, contacts, time clock and Pomodoro — in a single web app, with no account and no server. Your data never leaves your device.
 
 👉 **[Try the app](https://jwandji498-beep.github.io/Jwangenda/)** — tap **"👀 See it with sample data"** to explore a fully populated demo; your real data is restored untouched when you exit.
 
