@@ -1,6 +1,6 @@
 # Jwangenda — Mon Organiseur ⭐
 
-**Organiseur gratuit, bilingue et privé pour étudiants et professionnels** : calendrier, devoirs, examens, notes, fiches de révision, projets, dépenses, contacts, pointeuse et Pomodoro — dans une seule application web, sans compte et sans serveur. Tes données restent sur ton appareil.
+**Organiseur gratuit, bilingue et privé pour étudiants et professionnels** : calendrier, devoirs, examens, notes, fiches de révision, projets, budget (revenus, dépenses, solde du mois), contacts, pointeuse et Pomodoro — dans une seule application web, sans compte et sans serveur. Tes données restent sur ton appareil.
 
 ### 👉 [Essayer l'application](https://jwandji498-beep.github.io/Jwangenda/)
 
@@ -13,7 +13,7 @@
 ## Ce que ça fait
 
 - 🎓 **Profil étudiant** — calendrier mois/semaine, devoirs, examens avec compte à rebours, emploi du temps, matières, notes et moyennes (en % ou /20) avec simulateur « quelle note me faut-il ? », révisions, fiches question/réponse à **répétition espacée** (session du jour, intervalles automatiques type Anki), absences, badges et XP.
-- 💼 **Profil pro** — projets avec étapes et progression, dépenses par catégorie (devise au choix, **CAD par défaut**), contacts, pointeuse entrée/sortie (quarts de nuit acceptés), objectifs chiffrés.
+- 💼 **Profil pro** — projets avec étapes et progression, **budget pro** (revenus par source/catégorie, dépenses, **solde du mois** avec navigation entre les mois, graphique revenus vs dépenses sur 6 mois, objectif de revenus mensuel, export CSV), devise au choix (**CAD par défaut**), contacts, pointeuse entrée/sortie (quarts de nuit acceptés), objectifs chiffrés.
 - 🍅 **Pomodoro** configurable — son, vibration, anneau de progression, statistiques par matière.
 - 🌐 **Entièrement bilingue** français / anglais, bascule instantanée.
 - 🔒 **Vie privée d'abord** — aucun compte, aucun cookie, aucun traceur ; tout est stocké localement dans ton navigateur (`localStorage`), avec copie de secours automatique et export/import JSON. Conforme à l'esprit de la **Loi 25** (Québec) et du RGPD.
@@ -41,7 +41,7 @@ Conçu et développé par **Junior Wandji**, étudiant en génie informatique à
 
 ## English
 
-**Jwangenda** is a free, bilingual, privacy-first organizer for students and professionals: calendar, homework, exams, grades, flashcards with **spaced repetition** (daily review session, automatic Anki-style intervals), projects, expenses, contacts, time clock and Pomodoro — in a single web app, with no account and no server. Your data never leaves your device.
+**Jwangenda** is a free, bilingual, privacy-first organizer for students and professionals: calendar, homework, exams, grades, flashcards with **spaced repetition** (daily review session, automatic Anki-style intervals), projects, budget (income, expenses, monthly balance), contacts, time clock and Pomodoro — in a single web app, with no account and no server. Your data never leaves your device.
 
 👉 **[Try the app](https://jwandji498-beep.github.io/Jwangenda/)** — tap **"👀 See it with sample data"** to explore a fully populated demo; your real data is restored untouched when you exit.
 
