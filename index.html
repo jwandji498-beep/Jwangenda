@@ -174,6 +174,42 @@ body.noan #tuh,body.noan #tub{transition:none}body.touring .ck{display:none!impo
 #demo{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;background:var(--r);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:94vw}
 #demo[hidden]{display:none}#demo button{background:#fff;color:var(--r);border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:44px}
 .seo{color:var(--m);font-size:14px;max-width:520px}
+
+/* ===== PHASE 6 : raffinement visuel (CSS seulement) ===== */
+:root{--sh:0 1px 2px rgba(10,40,30,.05),0 6px 18px rgba(10,40,30,.07);--sh2:0 2px 4px rgba(10,40,30,.07),0 12px 28px rgba(10,40,30,.12);--ring:0 0 0 3px rgba(0,122,94,.28)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh2:0 4px 10px rgba(0,0,0,.4),0 16px 34px rgba(0,0,0,.45);--ring:0 0 0 3px rgba(252,209,22,.35)}}
+:root[data-theme=dark]{--sh:0 1px 2px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.35);--sh2:0 4px 10px rgba(0,0,0,.4),0 16px 34px rgba(0,0,0,.45);--ring:0 0 0 3px rgba(252,209,22,.35)}
+body{background:linear-gradient(180deg,rgba(0,122,94,.07),transparent 260px),var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--y);color:#3b3000}
+.wrap{padding:14px 14px 20px}
+h1{font-size:clamp(21px,5vw,26px)}h2{letter-spacing:-.01em;margin-bottom:10px}h3{letter-spacing:-.005em}
+.card{box-shadow:var(--sh);transition:box-shadow .25s,transform .25s}
+@media(hover:hover){.card:hover{box-shadow:var(--sh2)}}
+.stats div,.kpi{box-shadow:var(--sh)}
+.btn{background:linear-gradient(180deg,#00916f,var(--g));box-shadow:0 4px 12px rgba(0,122,94,.28);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{background:linear-gradient(180deg,#00916f,var(--g));filter:brightness(1.07);box-shadow:0 6px 16px rgba(0,122,94,.34)}
+.btn:active{transform:scale(.97)}
+.btny{background:linear-gradient(180deg,#ffe14d,var(--y));box-shadow:0 4px 12px rgba(201,164,0,.3)}
+.ib{transition:transform .15s,border-color .2s,box-shadow .2s}
+@media(hover:hover){.ib:hover{border-color:var(--g);box-shadow:var(--sh)}}
+input,select,textarea{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g);box-shadow:var(--ring)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.tabs button{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.tabs button.on{box-shadow:0 4px 12px rgba(0,122,94,.3)}
+body[data-pf=etu] #tb{background:color-mix(in srgb,var(--c) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body[data-pf=etu] #tb button.on{box-shadow:0 4px 14px rgba(0,122,94,.35)}
+.it{box-shadow:0 1px 3px rgba(10,40,30,.05)}
+.day{transition:border-color .2s,transform .15s,box-shadow .2s}
+@media(hover:hover){.day:hover{transform:translateY(-1px);box-shadow:var(--sh)}}
+dialog{box-shadow:var(--sh2)}
+.hero{box-shadow:0 10px 26px rgba(0,122,94,.3)}
+.gopt{box-shadow:var(--sh)}@media(hover:hover){.gopt:hover{box-shadow:var(--sh2)}}
+label{letter-spacing:.01em}
+.gr small{line-height:1.45}
+@media(max-width:640px){.wrap{padding:10px 10px 16px}.card{padding:13px}.stats{gap:7px}}
+@media(prefers-reduced-motion:reduce){.card,.btn,.ib,.day{transition:none}}
+@media print{body{background:#fff}.card,.stats div,.kpi{box-shadow:none}}
 </style></head><body>
 <noscript><p style="padding:16px;font-family:system-ui">Jwangenda — Mon Organiseur a besoin de JavaScript pour fonctionner. Active JavaScript dans ton navigateur pour utiliser l'agenda, les tâches, les projets et le Pomodoro. / Jwangenda needs JavaScript enabled to run.</p></noscript>
 <div class="flag"></div>
