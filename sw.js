@@ -53,3 +53,17 @@ self.addEventListener('fetch', e => {
   }
   e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(n => { if (n.ok && /\.(woff2|png|svg|webmanifest)$/.test(u.pathname)) c.put(r, n.clone()); return n; }))));
 });
+
+/* Rappels : le serveur envoie un signal vide à l'heure dite. Les textes sont lus ici, sur l'appareil. */
+self.addEventListener('push', e => e.waitUntil((async () => {
+  let d = null; try { const c = await caches.open('jw-rappels'), r = await c.match('./rappels.json'); d = r && await r.json(); } catch (x) { }
+  const n = Date.now(), en = d && d.l === 'en', vus = (d && d.vus) || [], l = ((d && d.r) || []).filter(x => x.q <= n + 9e4 && x.q > n - 35 * 6e4 && !vus.includes(x.q + x.n)).slice(0, 5);
+  const o = x => ({ body: x, icon: 'icon-192.png', badge: 'icon-192.png', lang: en ? 'en' : 'fr', data: { u: './' } });
+  if (!l.length) return self.registration.showNotification('Jwangenda', { ...o(en ? 'Reminders are working.' : 'Les rappels fonctionnent.'), tag: 'jw-essai' });
+  await Promise.all(l.map(x => self.registration.showNotification(x.n, { ...o(x.x), tag: 'jw-' + x.n })));
+  try { d.vus = vus.concat(l.map(x => x.q + x.n)).slice(-40); await (await caches.open('jw-rappels')).put('./rappels.json', new Response(JSON.stringify(d))); } catch (x) { }
+})()));
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil((async () => {
+  const l = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }), c = l.find(x => new URL(x.url).pathname.startsWith(RACINE));
+  if (c) return c.focus(); return self.clients.openWindow(RACINE);
+})()); });

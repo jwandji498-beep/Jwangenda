@@ -7,7 +7,7 @@
 <meta name="description" content="Cours, devoirs, examens, horaire de travail, équipe, budget et Pomodoro au même endroit. Gratuit, sans compte, et ça marche sans internet. Tes données restent sur ton téléphone.">
 <meta name="google-site-verification" content="V8bZ-nO_PE56uXpkLqUcrT8YEMqOPOTl17LbySH4Fjs">
 <meta name="google-site-verification" content="1oY7NNTGF8QAiPxC_dHo18RQSR65AIF1_HHTNXW0b2o" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://jwangenda-rappels.jwandji498.workers.dev; object-src 'none'; base-uri 'none'">
 <meta name="theme-color" content="#F4F6F5">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Jwangenda">
@@ -593,7 +593,7 @@ body.calme *,body.calme *::before,body.calme *::after{animation:none!important;t
 <details><summary data-en="Does it work offline?">Est-ce que ça marche sans internet ?</summary><p data-en="Yes, after your first visit. You can also install it on your home screen like any other app.">Oui, après ta première visite. Tu peux aussi l’installer sur ton écran d’accueil, comme n’importe quelle application.</p></details>
 <details><summary data-en="Can I import my class schedule?">Je peux importer mon horaire de cours ?</summary><p data-en="Yes. If your school offers an .ics calendar file, it fills in your timetable at once. Google Calendar, Outlook and Apple files work too.">Oui. Si ton école offre un fichier calendrier .ics, il remplit ton emploi du temps d’un coup. Les fichiers de Google Agenda, d’Outlook et d’Apple marchent aussi.</p></details>
 <details><summary data-en="I’m changing phones. What do I do?">Je change de téléphone, je fais quoi ?</summary><p data-en="In settings, back up to a file, send it to your new phone, then restore it there. It takes a minute.">Dans les réglages, sauvegarde dans un fichier, envoie-le sur ton nouveau téléphone, puis restaure-le. Ça prend une minute.</p></details>
-<details><summary data-en="Will I be reminded when the app is closed?">Est-ce que les rappels sonnent quand l’application est fermée ?</summary><p data-en="No, a website cannot do that without a server. But you can send your planner to your phone’s calendar in two taps, and that one will ring.">Non, un site ne peut pas le faire sans serveur. Mais tu peux envoyer ton agenda dans le calendrier de ton téléphone en deux gestes, et lui, il sonnera.</p></details>
+<details><summary data-en="Will I be reminded when the app is closed?">Est-ce que les rappels sonnent quand l’application est fermée ?</summary><p data-en="Yes, if you turn it on in Settings, under Reminders. A small server keeps only the times, never the names. On iPhone, first add the app to your Home Screen.">Oui, si tu l’allumes dans Réglages, à la carte Rappels. Un petit serveur garde seulement les heures, jamais les noms. Sur iPhone, ajoute d’abord l’application à l’écran d’accueil.</p></details>
 </section>
 </main>
 <footer class="v-p"><p><button data-a="texte" data-x="vie" data-en="Privacy">Confidentialité</button><button data-a="texte" data-x="cond" data-en="Terms">Conditions</button><button data-a="texte" data-x="apropos" data-en="About">À propos</button><button data-a="restaurer" data-en="I have a backup">J’ai une sauvegarde</button></p><p class="sign" style="margin-top:10px">by Junior Wandji <svg viewBox="0 0 24 24" class="et" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></svg></p></footer>
@@ -883,7 +883,7 @@ function sauver() {
   if (!ok) { stock.oter(CLE_BAK); stock.oter(CLE_BAK1); stock.oter(CLE_COPIES); ok = stock.ecrire(cle, txt); }
   if (!ok) { if (Date.now() - _alerteStock > 6e4 && typeof avis === 'function') { _alerteStock = Date.now(); avis(motMemoire(), 'r'); } return false; }
   if (avant && avant !== txt) stock.ecrire(CLE_BAK, avant);
-  dernierTexte = txt; return true;
+  dernierTexte = txt; if (typeof planifierEnvoi === 'function') planifierEnvoi(); return true;
 }
 /* Une copie par jour d'utilisation, trois au maximum */
 function copieDuJour(txt) {
@@ -2825,7 +2825,7 @@ VUES.set = {
     const pro = S.pf === 'pro', cop = stock.json(CLE_COPIES) || [], nt = notifs(), bl = (ti, h) => `<div class="carte"><div class="ct"><h2>${ti}</h2></div>${h}</div>`, ch = (l, h) => `<div class="ch"><span>${l}</span>${h}</div>`, sw = (l, c, on, s) => `<label class="sw"><span>${l}${s ? `<small>${s}</small>` : ''}</span><input type="checkbox" role="switch" data-c="reg" data-k="${c}" ${on ? 'checked' : ''}></label>`, act = actionLigne;
     const G = bl(t('Toi', 'You'), `<label class="ch"><span>${t('Prénom', 'First name')}</span><input class="e" id="r-pn" maxlength="30" autocomplete="given-name" value="${esc(S.pn)}" data-c="regTxt" data-k="pn"></label>${ch(t('Profil', 'Profile'), seg('regPf', [['etu', t('Étudiant', 'Student')], ['pro', t('Travailleur', 'Professional')]], S.pf))}${pro ? `<label class="ch"><span>${t('Métier', 'Line of work')}</span><select class="e" data-c="regMt">${[['', t('Non précisé', 'Not set')]].concat(Object.keys(METIERS).map(k => [k, tr(METIERS[k].n)])).map(o => `<option value="${o[0]}" ${S.mt === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select><small>${t('Il ajoute les pages utiles à ton domaine.', 'It adds the pages that fit your field.')}</small></label>` : ch(t('Notes affichées en', 'Show grades as'), seg('regGf', [['p', t('Pourcentage', 'Percent')], ['20', t('Sur 20', 'Out of 20')]], S.gf))}`)
       + bl(t('Affichage', 'Display'), ch(t('Langue', 'Language'), seg('regL', [['fr', 'Français'], ['en', 'English']], S.l)) + ch(t('Thème', 'Theme'), seg('regTh', [['', t('Auto', 'Auto')], ['light', t('Clair', 'Light')], ['dark', t('Sombre', 'Dark')]], S.th)) + ch(t('Taille du texte', 'Text size'), seg('regFs', [['100', t('Normale', 'Normal')], ['115', t('Grande', 'Large')], ['130', t('Très grande', 'Largest')]], String(S.fs))) + ch(t('La semaine commence le', 'Week starts on'), seg('regW0', [['0', t('Lundi', 'Monday')], ['1', t('Dimanche', 'Sunday')]], S.w0)) + sw(t('Animations et vibrations', 'Animations and vibration'), 'an', S.an !== '0'));
-    const D = bl(t('Rappels', 'Reminders'), `<p class="gris" style="margin-bottom:12px">${t('Jwangenda te prévient tant que l’application est ouverte. Quand elle est fermée, c’est le calendrier de ton téléphone qui peut le faire : envoie-lui ton agenda.', 'Jwangenda reminds you while the app is open. When it’s closed, your phone’s calendar can do it: send it your planner.')}</p>${nt === 'granted' ? `<p class="vert fort" style="display:flex;gap:8px;align-items:center;margin-bottom:10px">${ic('ok')}${t('Notifications permises', 'Notifications allowed')}</p>` : nt === 'denied' ? `<p class="petit gris" style="margin-bottom:10px">${t('Les notifications sont bloquées. Tu peux les permettre pour ce site, dans les réglages du navigateur.', 'Notifications are blocked. You can allow them for this site in your browser settings.')}</p>` : nt === 'non' ? '' : `<button class="btn s l" data-a="notifOk" style="margin-bottom:8px">${ic('cloche')}${t('Permettre les notifications', 'Allow notifications')}</button>`}<button class="btn s l" data-a="icsMenu">${ic('calplus')}${t('Envoyer vers mon calendrier', 'Send to my calendar')}</button>`)
+    const D = bl(t('Rappels', 'Reminders'), `<p class="gris" style="margin-bottom:12px">${SERVEUR_RAPPELS ? t('Jwangenda te prévient tant que l’application est ouverte. Pour les rappels quand elle est fermée, allume l’option ici, ou envoie ton agenda au calendrier de ton téléphone.', 'Jwangenda reminds you while the app is open. For reminders while it’s closed, turn on the option here, or send your planner to your phone’s calendar.') : t('Jwangenda te prévient tant que l’application est ouverte. Quand elle est fermée, c’est le calendrier de ton téléphone qui peut le faire : envoie-lui ton agenda.', 'Jwangenda reminds you while the app is open. When it’s closed, your phone’s calendar can do it: send it your planner.')}</p>${reglagePush()}${nt === 'granted' ? `<p class="vert fort" style="display:flex;gap:8px;align-items:center;margin-bottom:10px">${ic('ok')}${t('Notifications permises', 'Notifications allowed')}</p>` : nt === 'denied' ? `<p class="petit gris" style="margin-bottom:10px">${t('Les notifications sont bloquées. Tu peux les permettre pour ce site, dans les réglages du navigateur.', 'Notifications are blocked. You can allow them for this site in your browser settings.')}</p>` : nt === 'non' ? '' : `<button class="btn s l" data-a="notifOk" style="margin-bottom:8px">${ic('cloche')}${t('Permettre les notifications', 'Allow notifications')}</button>`}<button class="btn s l" data-a="icsMenu">${ic('calplus')}${t('Envoyer vers mon calendrier', 'Send to my calendar')}</button>`)
       + bl(t('Tes données', 'Your data'), `<p class="gris" style="margin-bottom:6px">${t('Elles sont sur cet appareil seulement (', 'They live on this device only (') + poids() + t('). Fais une sauvegarde de temps en temps, et avant de changer de téléphone.', '). Back them up now and then, and before you change phones.')}</p>${iphoneARisque() ? `<p class="fort" style="margin-bottom:6px">${t('Dans Safari, elles peuvent s’effacer si tu passes 7 jours sans ouvrir le site.', 'In Safari, they can be erased if you go 7 days without opening the site.')} <button class="lien" data-a="installer">${t('Les protéger', 'Protect them')}</button></p>` : ''}<p class="petit" style="margin-bottom:6px">${S.lx ? t('Dernière sauvegarde : ', 'Last backup: ') + dComplet(iso(new Date(S.lx))) : `<span class="rouge fort">${t('Aucune sauvegarde pour le moment', 'No backup yet')}</span>`}</p>${act('sauvegarde', 'telecharger', t('Sauvegarder dans un fichier', 'Back up to a file'))}${act('restaurer', 'envoyer', t('Restaurer une sauvegarde', 'Restore a backup'))}${cop.length || stock.lire(CLE_V1) ? act('copies', 'refaire', t('Revenir à une copie automatique', 'Go back to an automatic copy'), '', cop.length ? pluriel(cop.length, t('copie', 'copy'), t('copies', 'copies')) : '') : ''}${act('toutEffacer', 'poubelle', `<span class="rouge">${t('Tout effacer', 'Erase everything')}</span>`)}`)
       + bl(t('Application', 'App'), `${estInstallee() ? '' : act('installer', 'mobile', t('Installer sur mon téléphone', 'Install on my phone'), '', t('Plein écran, et ça marche sans internet', 'Full screen, and it works offline'))}${act('modulesRegler', 'grille', t('Choisir mes pages', 'Choose my pages'))}${pro ? act('bzReg', 'recu', t('Mes infos de facturation', 'My billing details')) : act('session', 'ecole', t('Dates de la session', 'Term dates'), '', S.se.a && S.se.b ? dSimple(S.se.a) + t(' au ', ' to ') + dSimple(S.se.b) : '')}${act('nouveautes', 'etoile', t('Quoi de neuf', 'What’s new'), '', 'Version ' + VERSION)}${act('aide', 'aide', t('Aide et visite guidée', 'Help and guided tour'))}${act('partagerApp', 'partage', t('Partager Jwangenda', 'Share Jwangenda'))}${act('retour', 'bulle', t('Donner mon avis', 'Send feedback'))}${act('texte', 'bouclier', t('Confidentialité', 'Privacy'), ' data-x="vie"')}`);
     return `<div class="cols"><div>${G}</div><div>${D}</div></div>`;
@@ -2877,7 +2877,7 @@ A.copieVoir = d => restApercu(d.n === 'v1' ? stock.lire(CLE_V1) : (copies()[+d.n
 A.toutEffacer = async () => {
   const r = await demander(t('Tout effacer ?', 'Erase everything?'), enDemo ? t('Les données d’exemple disparaîtront. Ton vrai agenda ne bouge pas.', 'The sample data will go. Your real planner stays as it is.') : t('Ton agenda, tes notes, ton budget et tes réglages seront supprimés de cet appareil. C’est définitif.', 'Your planner, notes, budget and settings will be deleted from this device. This cannot be undone.'), enDemo ? [{ l: t('Quitter l’exemple', 'Leave the sample'), v: 'x' }, { l: t('Annuler', 'Cancel'), v: null }] : [{ l: t('Sauvegarder d’abord', 'Back up first'), v: 's' }, { l: t('Tout effacer', 'Erase everything'), v: 'x', c: 'r' }, { l: t('Annuler', 'Cancel'), v: null }]);
   if (r === 's') { A.sauvegarde(); return; } if (r !== 'x') return; if (enDemo) { A.demoQuitter(); return; }
-  const l = S.l, th = S.th; toutEffacer(); S.l = L = l; S.th = th; po.fin = 0; ag.d = auj(); vue = 'home'; remplacer({}); appliquer(); ouvrirVitrine(); scrollTo(0, 0); avis(t('Tout est effacé', 'Everything is erased'));
+  couperRappels(); const l = S.l, th = S.th; toutEffacer(); S.l = L = l; S.th = th; po.fin = 0; ag.d = auj(); vue = 'home'; remplacer({}); appliquer(); ouvrirVitrine(); scrollTo(0, 0); avis(t('Tout est effacé', 'Everything is erased'));
 };
 
 /* ---------- 10.4 Installer, partager, donner son avis ---------- */
@@ -3194,6 +3194,7 @@ const lienContact = () => `<a href="https://wa.me/${WHATSAPP}" target="_blank" r
 const TEXTES = {
   vie: () => [t('Confidentialité', 'Privacy'), t([
     ['En bref', 'Jwangenda ne collecte rien. Pas de compte, pas de cookie, pas de mesure d’audience, pas de publicité.'],
+    ...(SERVEUR_RAPPELS ? [['Si tu actives les rappels quand l’application est fermée', 'C’est éteint au départ. Si tu l’allumes, un petit serveur chez Cloudflare garde l’adresse de notification de ton appareil et les heures de tes prochains rappels. Jamais les noms, les lieux ou les textes. Chaque heure est effacée après l’envoi, et tout disparaît quand tu coupes l’option. Le signal passe par le service de ton navigateur (Google, Apple, Mozilla ou Microsoft).']] : []),
     ['Où sont tes données', 'Tout ce que tu écris est enregistré dans la mémoire de ton navigateur, sur ton appareil. L’éditeur ne peut ni le lire ni le récupérer.'],
     ['Quand tu partages', 'La semaine que tu envoies à un ami est rangée dans le lien lui-même, après le signe #. Cette partie n’est jamais transmise au serveur. Toute personne qui a le lien peut la lire : envoie-le à quelqu’un de confiance.'],
     ['Si tu notes des informations sur d’autres personnes', 'Employés, clients, contacts : c’est toi qui en es responsable. Garde seulement ce qui est utile et protège ton téléphone par un code.'],
@@ -3202,6 +3203,7 @@ const TEXTES = {
     ['Éditeur', 'Junior Wandji, Québec. Pour toute question : ' + lienContact() + '.']
   ], [
     ['In short', 'Jwangenda collects nothing. No account, no cookies, no analytics, no ads.'],
+    ...(SERVEUR_RAPPELS ? [['If you turn on reminders while the app is closed', 'It is off by default. If you turn it on, a small server at Cloudflare keeps your device’s notification address and the times of your upcoming reminders. Never the names, places or texts. Each time is erased once sent, and everything goes when you turn the option off. The signal goes through your browser’s own service (Google, Apple, Mozilla or Microsoft).']] : []),
     ['Where your data is', 'Everything you type is saved in your browser’s storage, on your device. The publisher can neither read nor retrieve it.'],
     ['When you share', 'The week you send a friend is stored inside the link itself, after the # sign. That part is never sent to the server. Anyone with the link can read it, so send it to someone you trust.'],
     ['If you keep information about other people', 'Employees, clients, contacts: you are responsible for it. Keep only what is useful and lock your phone with a code.'],
@@ -3296,6 +3298,74 @@ function exemple(pf) {
     inc: pose([], (k, a) => { a(t('Paie, librairie', 'Bookstore pay'), 410 + Math.round(h01() * 60), 10, { rk: 'sal' }); a(t('Paie, librairie', 'Bookstore pay'), 400 + Math.round(h01() * 60), 24, { rk: 'sal' }); if (k === 4 || k === 0) a(t('Bourse', 'Grant'), 500, 3, { rk: 'bourse' }); }), bc: { ep: 250, rp: 60 },
     am: [{ id: id(), n: 'Maya', w: lu, c: '#0A90B2', at: Date.now(), b: [[0, '09:00', '12:00'], [0, '13:30', '16:00'], [1, '08:30', '11:30'], [1, '18:00', '20:00'], [2, '10:00', '12:00'], [2, '14:00', '17:00'], [3, '09:00', '12:00'], [4, '08:30', '10:30'], [4, '17:00', '22:00'], [5, '10:00', '16:00']].map(x => ({ j: x[0], a: x[1], b: x[2], k: '', t: '' })) }]
   });
+}
+
+/* ============================================================
+   12b. RAPPELS QUAND L'APPLICATION EST FERMÉE
+   Le serveur ne reçoit que des heures. Les textes restent sur l'appareil,
+   dans une réserve que sw.js lit au moment d'afficher.
+   ============================================================ */
+const SERVEUR_RAPPELS = "https://jwangenda-rappels.jwandji498.workers.dev", CLE_PUSH = 'jw_push', CLE_PUSH_ENV = 'jw_push_env', RESERVE = 'jw-rappels';
+const pushActif = () => stock.lire(CLE_PUSH) === '1';
+const pushPossible = () => 'serviceWorker' in navigator && 'PushManager' in window && !!window.Notification;
+const nomAppareilPret = () => Promise.race([navigator.serviceWorker.ready, new Promise((o, n) => setTimeout(() => n(Error('sw')), 8000))]);
+
+/* Les prochains rappels, avec le texte juste pour le jour où ils sonneront */
+function rappelsAVenir(n) {
+  n = n || Date.now(); const lim = n + 60 * 864e5, l = [];
+  const aj = (d, h, av, nom, txt) => { const q = new Date(d + 'T' + (h || '08:00')).getTime() - av * 6e4; if (q > n && q < lim) l.push({ q, n: nom, x: txt(iso(new Date(q))) }); };
+  S.ev.forEach(e => { if (e.al === '' || e.al == null || e.done) return; aj(e.d, e.h, +e.al, e.t, le => { const k = ecart(le, e.d); return (k === 0 ? t('Aujourd’hui', 'Today') : k === 1 ? t('Demain', 'Tomorrow') : maj(dSimple(e.d))) + (e.h ? t(' à ', ' at ') + e.h : '') + (e.p ? ', ' + e.p : ''); }); });
+  S.td.forEach(x => { if (x.h && x.d && !x.done) aj(x.d, x.h, 0, x.t, () => t('C’est l’heure', 'It’s time')); });
+  return l.sort((a, b) => a.q - b.q).slice(0, 100);
+}
+const parler = (chemin, corps) => fetch(SERVEUR_RAPPELS + chemin, corps ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) } : {}).then(r => { if (!r.ok) throw Error('serveur ' + r.status); return r.json(); });
+const octets = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+
+/* Envoie les heures seulement si elles ont changé, ou si rien n'est parti depuis un jour */
+let _envoiEnCours = null, _envoiEncore = false;
+function envoyerRappels(force) {
+  if (!SERVEUR_RAPPELS || !pushActif() || enDemo || !S.pf || !pushPossible()) return Promise.resolve(false);
+  if (_envoiEnCours) { _envoiEncore = true; return _envoiEnCours; }
+  return _envoiEnCours = (async () => {
+    const l = rappelsAVenir(), c = await caches.open(RESERVE); await c.put('./rappels.json', new Response(JSON.stringify({ l: L, r: l }), { headers: { 'Content-Type': 'application/json' } }));
+    const reg = await nomAppareilPret(); let ab = await reg.pushManager.getSubscription();
+    if (!ab) { if (Notification.permission !== 'granted') return false; const { cle } = await parler('/cle'); ab = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) }); }
+    const heures = [...new Set(l.map(x => x.q))], der = stock.json(CLE_PUSH_ENV) || {}, sig = ab.endpoint.slice(-24) + heures.join();
+    if (!force && der.s === sig && Date.now() - der.t < 864e5) return true;
+    await parler('/rappels', { adresse: ab.endpoint, heures }); stock.ecrire(CLE_PUSH_ENV, JSON.stringify({ s: sig, t: Date.now() })); return true;
+  })().finally(() => { _envoiEnCours = null; if (_envoiEncore) { _envoiEncore = false; envoyerRappels().catch(() => { }); } });
+}
+let _tEnvoi = 0;
+const planifierEnvoi = () => { if (!SERVEUR_RAPPELS || !pushActif()) return; clearTimeout(_tEnvoi); _tEnvoi = setTimeout(() => envoyerRappels().catch(() => { }), 2500); };
+/* On ferme l'application juste après avoir noté quelque chose : on n'attend pas */
+document.addEventListener('visibilitychange', () => { if (pushActif()) { if (document.hidden) { clearTimeout(_tEnvoi); envoyerRappels().catch(() => { }); } else planifierEnvoi(); } });
+addEventListener('online', planifierEnvoi);
+
+async function couperRappels() {
+  stock.oter(CLE_PUSH); stock.oter(CLE_PUSH_ENV); clearTimeout(_tEnvoi); if (!SERVEUR_RAPPELS || !pushPossible()) return;
+  try { await caches.delete(RESERVE); const r = await navigator.serviceWorker.getRegistration(), ab = r && await r.pushManager.getSubscription(); if (ab) { await parler('/oublier', { adresse: ab.endpoint }).catch(() => { }); await ab.unsubscribe(); } } catch (e) { }
+}
+C.pushReg = async (d, e) => {
+  if (enDemo) { e.checked = false; avis(t('Quitte d’abord les données d’exemple', 'Leave the sample data first')); return; }
+  if (!e.checked) { await couperRappels(); rendre(); avis(t('Rappels coupés. Le serveur a tout oublié.', 'Reminders off. The server forgot everything.')); return; }
+  e.disabled = true;
+  try {
+    const p = await Notification.requestPermission(); if (p !== 'granted') { rendre(); avis(t('Permets d’abord les notifications pour ce site, dans les réglages du navigateur.', 'First allow notifications for this site in your browser settings.'), 'r'); return; }
+    stock.ecrire(CLE_PUSH, '1'); if (!await envoyerRappels(true)) throw Error('envoi'); rendre();
+    avis(t('C’est réglé. Les rappels arriveront même si Jwangenda est fermé.', 'All set. Reminders will arrive even when Jwangenda is closed.'), '', { l: t('Essayer', 'Try it'), f: () => A.pushEssai() });
+  } catch (x) { await couperRappels(); rendre(); avis(t('Ça n’a pas marché. Vérifie ta connexion et réessaie.', 'That didn’t work. Check your connection and try again.'), 'r'); }
+};
+A.pushEssai = async () => {
+  try { const r = await nomAppareilPret(), ab = await r.pushManager.getSubscription(), x = ab && await parler('/essai', { adresse: ab.endpoint }); if (!x || !x.ok) throw Error('essai'); avis(t('Envoyé. La notification arrive dans quelques secondes.', 'Sent. The notification arrives in a few seconds.')); }
+  catch (e) { avis(t('L’essai n’est pas parti. Attends 15 secondes et réessaie.', 'The test wasn’t sent. Wait 15 seconds and try again.'), 'r'); }
+};
+/* La ligne dans les réglages */
+function reglagePush() {
+  if (!SERVEUR_RAPPELS || !_seul) return '';
+  if (!pushPossible()) return estIOS() && !estInstallee() ? `<p class="petit gris" style="margin-bottom:10px">${t('Sur iPhone, les rappels quand l’application est fermée demandent de l’ajouter à l’écran d’accueil.', 'On iPhone, reminders while the app is closed need it on your Home Screen.')} <button class="lien" data-a="installer">${t('Voir comment', 'See how')}</button></p>` : '';
+  if (Notification.permission === 'denied') return '';
+  const on = pushActif();
+  return `<label class="sw"><span>${t('Même quand l’application est fermée', 'Even when the app is closed')}<small>${t('Un petit serveur garde seulement les heures de tes rappels, jamais les noms.', 'A small server keeps only the times of your reminders, never the names.')}</small></span><input type="checkbox" role="switch" data-c="pushReg" ${on ? 'checked' : ''}></label>${on ? `<button class="btn s l" data-a="pushEssai" style="margin-bottom:8px">${ic('cloche')}${t('Envoyer un rappel d’essai', 'Send a test reminder')}</button>` : ''}`;
 }
 
 /* =====================================================================
