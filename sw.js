@@ -15,11 +15,14 @@ self.addEventListener('activate', e => e.waitUntil(
 
 const empreinte = r => r && (r.headers.get('etag') || r.headers.get('last-modified') || '');
 
+const date = r => Date.parse((r && r.headers.get('last-modified')) || '') || 0;
+
 let change = Promise.resolve(false); // vrai si la dernière vérification a trouvé une page différente
 
 function verifier(cache, gardee) {
   const fraiche = fetch('./', { cache: 'no-cache' }).then(async r => {
     if (!r.ok || r.redirected) return { r, neuf: false };
+    if (date(r) && date(r) < date(gardee)) return { r, neuf: false }; // une copie d'avant, encore quelque part sur le réseau : on garde la plus récente
     const neuf = !!gardee && !!empreinte(r) && empreinte(r) !== empreinte(gardee);
     await cache.put('./', r.clone()); return { r, neuf };
   });
