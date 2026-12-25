@@ -1,50 +1,54 @@
-# Jwangenda — Mon Organiseur ⭐
+# Jwangenda
 
-**Organiseur gratuit, bilingue et privé pour étudiants et professionnels** : calendrier, devoirs, examens, notes, fiches de révision, projets, budget (revenus, dépenses, solde du mois), contacts, pointeuse et Pomodoro — dans une seule application web, sans compte et sans serveur. Tes données restent sur ton appareil.
+**L'agenda gratuit pour les études et le travail.** Cours, travail, repas, sport : une seule semaine. Pas de compte, ça marche sans internet, et tout reste sur ton appareil.
 
-### 👉 [Essayer l'application](https://jwandji498-beep.github.io/Jwangenda/)
+### [Ouvrir l'application](https://jwandji498-beep.github.io/Jwangenda/)
 
-> Pas envie de partir de zéro ? Ouvre l'app et touche **« 👀 Voir avec des données d'exemple »** : tu explores une version remplie de données fictives, et tes vraies données sont restaurées intactes quand tu quittes la démo.
+Pas envie de partir de zéro ? Touche « Voir un exemple déjà rempli » sur la page d'accueil. L'exemple a son propre tiroir : il ne touche jamais à tes vraies données.
 
-![Aperçu de Jwangenda](capture.svg)
-
-![Jwangenda — Mon Organiseur](og.png)
+| Étudiant | Emploi du temps | Équipe |
+|---|---|---|
+| ![Accueil étudiant](capture-etudiant.png) | ![Emploi du temps de la semaine](capture-semaine.png) | ![Horaire d'équipe](capture-equipe.png) |
 
 ## Ce que ça fait
 
-- 🎓 **Profil étudiant** — calendrier mois/semaine, devoirs, examens avec compte à rebours, emploi du temps, matières, notes et moyennes (en % ou /20) avec simulateur « quelle note me faut-il ? », révisions, fiches question/réponse à **répétition espacée** (session du jour, intervalles automatiques type Anki), absences, badges et XP.
-- 💼 **Profil pro** — projets avec étapes et progression, **budget pro** (revenus par source/catégorie, dépenses, **solde du mois** avec navigation entre les mois, graphique revenus vs dépenses sur 6 mois, objectif de revenus mensuel, export CSV), devise au choix (**CAD par défaut**), contacts, pointeuse entrée/sortie (quarts de nuit acceptés), objectifs chiffrés.
-- 🍅 **Pomodoro** configurable — son, vibration, anneau de progression, statistiques par matière.
-- 🌐 **Entièrement bilingue** français / anglais, bascule instantanée.
-- 🔒 **Vie privée d'abord** — aucun compte, aucun cookie, aucun traceur ; tout est stocké localement dans ton navigateur (`localStorage`), avec copie de secours automatique et export/import JSON. Conforme à l'esprit de la **Loi 25** (Québec) et du RGPD.
-- 📴 **PWA installable et hors ligne** — ajoute-la à ton écran d'accueil ; raccourcis Pomodoro et Nouvel événement sur Android.
-- ⚡ **Rapide** — un seul fichier HTML, zéro librairie, zéro dépendance ; charge instantanément même sur un réseau lent.
-- ♿ **Accessible** — navigation au clavier, libellés pour lecteurs d'écran, cibles tactiles généreuses, mode sombre, taille de texte ajustable, animations désactivables.
-- 🍁 **Pensé au Québec** — français canadien (fr-CA), dollars canadiens, notes en pourcentage.
+**L'accueil prend la couleur de ta journée.** Ta journée tient sur une ligne, l'étoile avance avec l'heure, et le haut de la page change de couleur selon ce que tu fais.
+
+**Tu écris, c'est compris.** « Examen de calcul vendredi 13h30 », « Basket tous les mardis 19h à 20h30 » ou « 24,50 $ épicerie » vont au bon endroit. Aucun serveur, aucune intelligence artificielle : tout se passe dans la page.
+
+**Pour les études** : emploi du temps complet avec les conflits et les trous, import et export de calendriers `.ics`, devoirs, examens avec compte à rebours, plan de révision placé dans les trous de la semaine, fiches à répétition espacée, moyennes en pourcentage, sur 20 ou sur 4,33, et la note qu'il faut à l'examen final.
+
+**Pour le travail** : horaire d'équipe avec heures, coût et points à vérifier, congés, comptes rendus de réunion, listes d'ouverture et de fermeture, projets, pointeuse et paie estimée, soumissions et factures avec TPS et TVQ, stock, kilométrage, contacts.
+
+**Pour tout le monde** : budget avec limites, habitudes, objectifs, notes, Pomodoro, partage de sa semaine par lien ou en image, moments en commun avec un ami.
+
+## Vie privée
+
+Aucun compte, aucun cookie, aucun traceur. Les données sont dans le `localStorage` du navigateur, avec une copie automatique par jour d'utilisation. Une semaine partagée voyage dans le lien lui-même, après le `#`, une partie que le navigateur n'envoie jamais au serveur. Une politique de sécurité (CSP) empêche la page d'envoyer des données ailleurs.
 
 ## Technique
 
 | | |
 |---|---|
-| Architecture | Un seul `index.html` (CSS + HTML + JS), `sw.js` pour le hors-ligne, `manifest.webmanifest` pour l'installation |
-| Dépendances | Aucune — pas de framework, pas de CDN, pas de police web |
-| Données | 100 % locales, validation stricte à l'import, sauvegarde avec copie de secours |
-| Hébergement | GitHub Pages (statique) |
+| Architecture | Un seul `index.html` lisible et commenté, sans bibliothèque ni étape de compilation |
+| Hors ligne | `sw.js` garde une copie et propose la mise à jour quand le site change |
+| Navigateurs | Écrit pour Chrome 80 et plus, Safari 14 et plus, Firefox récent |
+| Accessibilité | Clavier, lecteurs d'écran, texte agrandi à 130 %, mouvements réduits, thème sombre ; vérifiée avec axe sur toutes les pages |
+| Taille | Environ 200 Ko à télécharger la première fois, polices comprises, puis plus rien |
+| Langues | Français et anglais |
+
+Polices : [Gabarito](https://fonts.google.com/specimen/Gabarito) et [Familjen Grotesk](https://fonts.google.com/specimen/Familjen+Grotesk) (licence OFL). Icônes : [Lucide](https://lucide.dev) (licence ISC).
 
 ## À propos
 
-Conçu et développé par **Junior Wandji**, étudiant en génie informatique à l'Université Laval, à Québec. Jwangenda est d'abord mon outil personnel d'organisation — je l'utilise chaque jour pour mes études et mes projets.
-
-**Tu veux un site comme ça pour ton commerce ?** Un site vitrine rapide, bilingue et facile à utiliser pour tes clients : écris-moi à [jwandji498@gmail.com](mailto:jwandji498@gmail.com) ou sur [WhatsApp](https://wa.me/14185075656).
-
----
+Conçu et développé par **Junior Wandji**, étudiant en génie informatique à l'Université Laval, à Québec. Tu veux un site rapide et bilingue pour ton commerce ? Écris-moi sur [WhatsApp](https://wa.me/14185075656) ou à [jwandji498@gmail.com](mailto:jwandji498@gmail.com).
 
 ## English
 
-**Jwangenda** is a free, bilingual, privacy-first organizer for students and professionals: calendar, homework, exams, grades, flashcards with **spaced repetition** (daily review session, automatic Anki-style intervals), projects, budget (income, expenses, monthly balance), contacts, time clock and Pomodoro — in a single web app, with no account and no server. Your data never leaves your device.
+**Jwangenda** is a free planner for school and work: classes, work, meals and sport in one week. No account, it works offline, and everything stays on your device. The home page takes on the colour of what you are doing, you can type "Calculus exam Friday 1:30pm" and it files itself, students get spaced-repetition flashcards and study plans, and managers get a team schedule with hours, cost and conflicts.
 
-👉 **[Try the app](https://jwandji498-beep.github.io/Jwangenda/)** — tap **"👀 See it with sample data"** to explore a fully populated demo; your real data is restored untouched when you exit.
+**[Open the app](https://jwandji498-beep.github.io/Jwangenda/)** and tap "Look at a filled-in example" to explore.
 
-Built by **Junior Wandji**, computer engineering student at Université Laval, Quebec City. Want a website like this for your business? [jwandji498@gmail.com](mailto:jwandji498@gmail.com) · [WhatsApp](https://wa.me/14185075656)
+Built by **Junior Wandji**, computer engineering student at Université Laval, Quebec City. Want a website like this for your business? Write to me on [WhatsApp](https://wa.me/14185075656) or at [jwandji498@gmail.com](mailto:jwandji498@gmail.com).
 
-© Junior Wandji — Québec, Canada. Tous droits réservés / All rights reserved.
+© Junior Wandji, Québec, Canada. Tous droits réservés / All rights reserved.

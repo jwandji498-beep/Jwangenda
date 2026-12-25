@@ -1,65 +1,33 @@
 {
- "name": "Jwangenda — Mon Organiseur",
- "short_name": "Jwangenda",
- "id": "./",
- "description": "Agenda, tâches, projets et Pomodoro pour étudiants et professionnels — bilingue, privé, hors ligne.",
- "lang": "fr-CA",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "background_color": "#f3f6f4",
- "theme_color": "#007A5E",
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any maskable"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any maskable"
-  }
- ],
- "screenshots": [
-  {
-   "src": "og.png",
-   "sizes": "1200x630",
-   "type": "image/png",
-   "form_factor": "wide",
-   "label": "Jwangenda — Mon Organiseur"
-  }
- ],
- "shortcuts": [
-  {
-   "name": "Pomodoro",
-   "short_name": "Pomodoro",
-   "description": "Ouvrir le minuteur Pomodoro",
-   "url": "./?go=pom",
-   "icons": [
-    {
-     "src": "icon-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
-   "name": "Nouvel événement",
-   "short_name": "Événement",
-   "description": "Ajouter un événement au calendrier",
-   "url": "./?go=cal&new=1",
-   "icons": [
-    {
-     "src": "icon-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  }
- ],
- "categories": [
-  "productivity",
-  "education"
- ]
+  "id": "./",
+  "name": "Jwangenda, agenda études et travail",
+  "short_name": "Jwangenda",
+  "description": "Cours, devoirs, examens, horaire de travail, équipe et budget au même endroit. Gratuit, sans compte, et ça marche sans internet.",
+  "lang": "fr-CA",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F5",
+  "theme_color": "#007A5E",
+  "categories": ["productivity", "education", "business"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Ajouter quelque chose", "short_name": "Ajouter", "url": "./?go=ajout", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mon agenda", "short_name": "Agenda", "url": "./?go=cal", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "À faire", "url": "./?go=td", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Pomodoro", "url": "./?go=pom", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
+  "share_target": { "action": "./", "method": "GET", "params": { "title": "titre", "text": "texte", "url": "lien" } },
+  "screenshots": [
+    { "src": "capture-etudiant.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Côté étudiant : la journée, les devoirs et le prochain examen" },
+    { "src": "capture-semaine.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Cours, travail, repas et sport dans la même semaine" },
+    { "src": "capture-equipe.png", "sizes": "780x1560", "type": "image/png", "form_factor": "narrow", "label": "Côté travail : l’horaire de l’équipe" },
+    { "src": "capture-ordinateur.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Sur un grand écran" }
+  ]
 }
