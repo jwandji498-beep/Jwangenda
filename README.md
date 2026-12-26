@@ -1,6 +1,6 @@
 # Jwangenda
 
-**L'agenda gratuit pour les études et le travail.** Cours, travail, repas, sport : une seule semaine. Pas de compte, ça marche sans internet, et tout reste sur ton appareil.
+**L'agenda gratuit pour les études et le travail.** Cours, travail, repas, sport : une seule semaine. Pas de compte, ça marche sans internet, et il te suit du téléphone à l'ordinateur.
 
 ### [Ouvrir l'application](https://jwandji498-beep.github.io/Jwangenda/)
 
@@ -14,17 +14,25 @@ Pas envie de partir de zéro ? Touche « Voir un exemple déjà rempli » sur la
 
 **L'accueil prend la couleur de ta journée.** Ta journée tient sur une ligne, l'étoile avance avec l'heure, et le haut de la page change de couleur selon ce que tu fais.
 
-**Tu écris, c'est compris.** « Examen de calcul vendredi 13h30 », « Basket tous les mardis 19h à 20h30 » ou « 24,50 $ épicerie » vont au bon endroit. Aucun serveur, aucune intelligence artificielle : tout se passe dans la page.
+**Tu écris, c'est compris.** « Examen de calcul vendredi 13h30 », « 95 en mathématiques », « Absent hier en physique », « Basket tous les mardis 19h à 20h30 » ou « 24,50 $ épicerie » vont au bon endroit. Aucun serveur, aucune intelligence artificielle : tout se passe dans la page.
 
 **Pour les études** : emploi du temps complet avec les conflits et les trous, import et export de calendriers `.ics`, devoirs, examens avec compte à rebours, plan de révision placé dans les trous de la semaine, fiches à répétition espacée, moyennes en pourcentage, sur 20 ou sur 4,33, et la note qu'il faut à l'examen final.
 
 **Pour le travail** : horaire d'équipe avec heures, coût et points à vérifier, congés, comptes rendus de réunion, listes d'ouverture et de fermeture, projets, pointeuse et paie estimée, soumissions et factures avec TPS et TVQ, stock, kilométrage, contacts.
 
-**Pour tout le monde** : budget avec limites, habitudes, objectifs, notes, Pomodoro, partage de sa semaine par lien ou en image, moments en commun avec un ami.
+**Pour tout le monde** : budget avec limites, habitudes, objectifs, notes, Pomodoro, partage de sa semaine par lien ou en image.
+
+**Sur tous tes appareils** : ton téléphone et ton ordinateur se relient en scannant un carré, et restent à jour tout seuls.
+
+**Avec tes amis** : un groupe, un lien, et vous voyez les moments où tout le monde est libre.
+
+**Des rappels même quand l'application est fermée** : avant un cours, avant le travail, et un résumé de ta journée si tu le veux.
 
 ## Vie privée
 
-Aucun compte, aucun cookie, aucun traceur. Les données sont dans le `localStorage` du navigateur, avec une copie automatique par jour d'utilisation. Une semaine partagée voyage dans le lien lui-même, après le `#`, une partie que le navigateur n'envoie jamais au serveur. Une politique de sécurité (CSP) empêche la page d'envoyer des données ailleurs.
+Aucun compte, aucun cookie, aucun traceur. Les données sont dans le `localStorage` du navigateur, avec une copie automatique par jour d'utilisation. Une semaine partagée voyage dans le lien lui-même, après le `#`, une partie que le navigateur n'envoie jamais au serveur. Une politique de sécurité (CSP) empêche la page d'envoyer des données ailleurs que chez son petit serveur.
+
+Ce serveur ne sert que si tu allumes une option. Pour les rappels, il garde seulement des heures. Pour relier deux appareils ou rejoindre un groupe, il garde un paquet chiffré sur ton appareil (AES-256, clé tirée d'un code qui n'est jamais envoyé) : il ne peut pas le lire. Son code est public : [jwangenda-rappels](https://github.com/jwandji498-beep/jwangenda-rappels).
 
 ## Technique
 
@@ -45,7 +53,7 @@ Conçu et développé par **Junior Wandji**, étudiant en génie informatique à
 
 ## English
 
-**Jwangenda** is a free planner for school and work: classes, work, meals and sport in one week. No account, it works offline, and everything stays on your device. The home page takes on the colour of what you are doing, you can type "Calculus exam Friday 1:30pm" and it files itself, students get spaced-repetition flashcards and study plans, and managers get a team schedule with hours, cost and conflicts.
+**Jwangenda** is a free planner for school and work: classes, work, meals and sport in one week. No account, it works offline, and it follows you from your phone to your computer. The home page takes on the colour of what you are doing, you can type "Calculus exam Friday 1:30pm" and it files itself, students get spaced-repetition flashcards and study plans, and managers get a team schedule with hours, cost and conflicts.
 
 **[Open the app](https://jwandji498-beep.github.io/Jwangenda/)** and tap "Look at a filled-in example" to explore.
 
