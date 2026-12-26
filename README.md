@@ -2,7 +2,7 @@
 
 **L'agenda gratuit pour les études et le travail.** Cours, travail, repas, sport : une seule semaine. Pas de compte, ça marche sans internet, et il te suit du téléphone à l'ordinateur.
 
-### [Ouvrir l'application](https://jwandji498-beep.github.io/Jwangenda/)
+### [Ouvrir l'application](https://jwangenda.jwandji498.workers.dev/)
 
 Pas envie de partir de zéro ? Touche « Voir un exemple déjà rempli » sur la page d'accueil. L'exemple a son propre tiroir : il ne touche jamais à tes vraies données.
 
@@ -55,7 +55,7 @@ Conçu et développé par **Junior Wandji**, étudiant en génie informatique à
 
 **Jwangenda** is a free planner for school and work: classes, work, meals and sport in one week. No account, it works offline, and it follows you from your phone to your computer. The home page takes on the colour of what you are doing, you can type "Calculus exam Friday 1:30pm" and it files itself, students get spaced-repetition flashcards and study plans, and managers get a team schedule with hours, cost and conflicts.
 
-**[Open the app](https://jwandji498-beep.github.io/Jwangenda/)** and tap "Look at a filled-in example" to explore.
+**[Open the app](https://jwangenda.jwandji498.workers.dev/)** and tap "Look at a filled-in example" to explore.
 
 Built by **Junior Wandji**, computer engineering student at Université Laval, Quebec City. Want a website like this for your business? Write to me on [WhatsApp](https://wa.me/14185075656) or at [jwandji498@gmail.com](mailto:jwandji498@gmail.com).
 
