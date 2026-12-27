@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Jwangenda, agenda études et travail",
   "short_name": "Jwangenda",
-  "description": "Cours, devoirs, examens, horaire de travail, équipe et budget au même endroit. Gratuit, sans compte, et ça marche sans internet.",
+  "description": "Cours, devoirs, examens, horaire de travail, équipe et budget au même endroit. Gratuit, compte facultatif, et ça marche sans internet.",
   "lang": "fr-CA",
   "dir": "ltr",
   "start_url": "./",
