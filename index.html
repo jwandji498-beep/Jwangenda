@@ -4307,12 +4307,15 @@ const gpExemple = () => { const w = debutSem(auj()), P = [['Maya', [[0, 540, 720
    Ce qui suit le # d'un lien n'est envoyé à aucun serveur.
    ===================================================================== */
 const aLAncienne = location.hostname === ANCIENNE, CLE_PARTI = 'jw-parti', CLE_REPRISE = 'jw-reprise';
-/* Quelqu'un arrive sans agenda à l'ancienne adresse : on l'envoie à la nouvelle, seulement si elle répond chez lui */
+/* Sans agenda, ou déménagement déjà fait : l'ancienne adresse envoie à la nouvelle, seulement si elle répond chez lui.
+   Pas de carte jaune à relire : quand on met à jour, c'est tout. Si la nouvelle adresse ne répond pas, la carte revient. */
+let nouvelleInjoignable = false;
 function verifierAdresse() {
-  if (!aLAncienne || !_seul || enDemo || S.pf) return; const a = new AbortController(); setTimeout(() => a.abort(), 5000);
-  fetch(ADRESSE + 'icon.svg', { mode: 'no-cors', cache: 'no-store', signal: a.signal }).then(() => { if (!S.pf && !enDemo && !feuilleOuverte) location.replace(ADRESSE + location.search + location.hash); }).catch(() => { });
+  const parti = !!stock.lire(CLE_PARTI);
+  if (!aLAncienne || !_seul || enDemo || (S.pf && !parti)) return; const a = new AbortController(); setTimeout(() => a.abort(), 5000);
+  fetch(ADRESSE + 'icon.svg', { mode: 'no-cors', cache: 'no-store', signal: a.signal }).then(() => { if ((!S.pf || parti) && !enDemo && !feuilleOuverte) location.replace(ADRESSE + location.search + location.hash); }).catch(() => { if (parti) { nouvelleInjoignable = true; rendre(); } });
 }
-const carteAdresse = () => !aLAncienne || enDemo || !_seul ? '' : `<div class="carte conseil"><div class="ct"><h2>${stock.lire(CLE_PARTI) ? t('Ton agenda a déménagé', 'Your planner has moved') : t('Jwangenda a changé d’adresse', 'Jwangenda has a new address')}</h2></div><p style="margin-bottom:12px">${stock.lire(CLE_PARTI) ? t('Continue à la nouvelle adresse. Ce que tu écris ici n’y va pas tout seul.', 'Carry on at the new address. What you write here won’t go there by itself.') : t('Emporte ton agenda en un toucher. Rien n’est effacé ici.', 'Take your planner with you in one tap. Nothing gets deleted here.')}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${stock.lire(CLE_PARTI) ? `<a class="btn p" href="${ADRESSE}">${t('Ouvrir la nouvelle adresse', 'Open the new address')}</a><button class="btn s p" data-a="demenager">${t('Refaire le déménagement', 'Move again')}</button>` : `<button class="btn p" data-a="demenager">${ic('sortie')}${t('Déménager mon agenda', 'Move my planner')}</button>`}</div></div>`;
+const carteAdresse = () => !aLAncienne || enDemo || !_seul || (stock.lire(CLE_PARTI) && !nouvelleInjoignable) ? '' : `<div class="carte conseil"><div class="ct"><h2>${stock.lire(CLE_PARTI) ? t('Ton agenda a déménagé', 'Your planner has moved') : t('Jwangenda a changé d’adresse', 'Jwangenda has a new address')}</h2></div><p style="margin-bottom:12px">${stock.lire(CLE_PARTI) ? t('Continue à la nouvelle adresse. Ce que tu écris ici n’y va pas tout seul.', 'Carry on at the new address. What you write here won’t go there by itself.') : t('Emporte ton agenda en un toucher. Rien n’est effacé ici.', 'Take your planner with you in one tap. Nothing gets deleted here.')}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${stock.lire(CLE_PARTI) ? `<a class="btn p" href="${ADRESSE}">${t('Ouvrir la nouvelle adresse', 'Open the new address')}</a><button class="btn s p" data-a="demenager">${t('Refaire le déménagement', 'Move again')}</button>` : `<button class="btn p" data-a="demenager">${ic('sortie')}${t('Déménager mon agenda', 'Move my planner')}</button>`}</div></div>`;
 A.demenager = async (d, b) => {
   if (dansExemple()) return; if (b) b.disabled = true; sauver(); const l = lienAppareils(); let url = '';
   if (l) url = ADRESSE + '#relier=' + l.c; // déjà relié : la nouvelle adresse devient un appareil de plus
