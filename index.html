@@ -2496,7 +2496,7 @@ VUES.home = {
     /* sur téléphone, les deux colonnes n'en font qu'une : le rang décide de l'ordre */
     if (pro) { met(G, 'taches', () => carteTaches(5), 1); if (actif('sh')) met(G, 'equipe', carteEquipe, 2); met(G, 'projets', carteProjets, 4); met(D, 'sem', carteSemaine, 5); met(D, 'echeances', carteEcheances, 3); met(D, 'hab', carteHabitudes, 6); }
     else { met(G, 'taches', carteTaches, 1); met(G, 'etude', carteEtude, 3); met(G, 'hab', carteHabitudes, 6); met(D, 'exam', carteExamen, 2); met(D, 'fiches', carteFiches, 4); met(D, 'sem', carteSemaine, 5); met(D, 'niveau', carteNiveau, 7); }
-    return tete + carteAdresse() + carteReprise() + cartePas() + carteRelier() + carteIphone() + (pro ? `<div class="tdb">${actif('tm') && montre('pointe') ? cartePointe() : ''}${montre('chiffres') ? panneauPro() : ''}</div>` : '') + `<div class="cols acc"><div>${G.join('')}</div><div>${D.join('')}</div></div><p class="centre"><button class="lien" data-a="accueilRegler">${t('Choisir ce qui s’affiche ici', 'Choose what shows here')}</button></p>`;
+    return tete + carteAdresse() + carteSecours() + carteReprise() + cartePas() + carteRelier() + carteIphone() + (pro ? `<div class="tdb">${actif('tm') && montre('pointe') ? cartePointe() : ''}${montre('chiffres') ? panneauPro() : ''}</div>` : '') + `<div class="cols acc"><div>${G.join('')}</div><div>${D.join('')}</div></div><p class="centre"><button class="lien" data-a="accueilRegler">${t('Choisir ce qui s’affiche ici', 'Choose what shows here')}</button></p>`;
   }
 };
 A.accueilRegler = () => feuille({ t: t('Ton accueil', 'Your home'), h: Object.keys(CARTES[S.pf]).map(k => `<label class="sw"><span>${tr(CARTES[S.pf][k])}</span><input type="checkbox" role="switch" data-c="carteOn" data-k="${k}" ${montre(k) ? 'checked' : ''}></label>`).join(''), ferme: rendre });
@@ -2504,6 +2504,8 @@ C.carteOn = (d, e) => { S.hm[d.k] = e.checked ? 1 : 0; sauver(); };
 
 /* ---------- 7.4 Agenda ---------- */
 const ag = { v: 'mois', d: auj() };
+/* Vue de départ du côté travail : sept colonnes ne se lisent pas sur un téléphone. Le choix de la personne passe ensuite avant */
+const vueTravail = () => matchMedia('(max-width:599px)').matches ? 'jour' : 'sem';
 const debutVue = () => debutSem(ag.d, S.w0 === '1');
 VUES.cal = {
   entree() { if (ag.d < plus(auj(), -400)) ag.d = auj(); },
@@ -2913,7 +2915,7 @@ VUES.tm = {
   }
 };
 A.tmSem = d => { tmv.sem = Math.min(0, tmv.sem + +d.n); rendre(); };
-A.tmRegler = () => feuille({ t: t('Taux et heures', 'Rate and hours'), h: `<form data-f="tmReg" id="ftm"><label class="ch"><span>${t('Taux de l’heure', 'Hourly rate')}</span><input class="e" name="tp" inputmode="decimal" value="${S.tp ? String(S.tp).replace('.', L === 'fr' ? ',' : '.') : ''}" placeholder="21,50"><small>${t('Sert à estimer ta paie brute. Reste sur ton téléphone.', 'Used to estimate your gross pay. Stays on your phone.')}</small></label>${S.tp ? `<label class="ch"><span>${t('Nouveau taux à partir du', 'New rate starting')}</span><input class="e" type="date" name="td" value="${auj()}"><small>${t('Seulement si tu changes le taux. Avant cette date, l’ancien reste.', 'Only if you change the rate. Before that date, the old one stays.')}${S.tph.length > 1 ? '<br>' + S.tph.map(x => argent(x.v, S.cur) + (x.d ? t(' dès le ', ' from ') + dComplet(x.d) : t(' au départ', ' at first'))).join(', ') : ''}</small></label>` : ''}<div class="duo"><label class="ch"><span>${t('Heures visées par semaine', 'Target hours a week')}</span><input class="e" name="hs" inputmode="decimal" value="${S.hs || ''}"></label><label class="ch"><span>${t('Temps et demi après', 'Time and a half after')}</span><input class="e" name="vb" inputmode="decimal" value="${S.vb}"></label></div><p class="petit gris">${t('Au Québec, la semaine normale est de 40 heures pour la plupart des emplois ; au-delà, la majoration est de 50 %.', 'In Quebec, the standard week is 40 hours for most jobs; beyond that the premium is 50%.')}</p></form>`, pied: `<button class="btn" data-a="tmReg">${t('Enregistrer', 'Save')}</button>` });
+A.tmRegler = () => feuille({ t: t('Taux et heures', 'Rate and hours'), h: `<form data-f="tmReg" id="ftm"><label class="ch"><span>${t('Taux de l’heure', 'Hourly rate')}</span><input class="e" name="tp" inputmode="decimal" value="${S.tp ? String(S.tp).replace('.', L === 'fr' ? ',' : '.') : ''}" placeholder="21,50"><small>${t('Sert à estimer ta paie brute. ', 'Used to estimate your gross pay. ') + (lienAppareils() ? t('Il suit ton agenda sur tes appareils reliés.', 'It follows your planner on your linked devices.') : t('Il reste sur cet appareil.', 'It stays on this device.'))}</small></label>${S.tp ? `<label class="ch"><span>${t('Nouveau taux à partir du', 'New rate starting')}</span><input class="e" type="date" name="td" value="${auj()}"><small>${t('Seulement si tu changes le taux. Avant cette date, l’ancien reste.', 'Only if you change the rate. Before that date, the old one stays.')}${S.tph.length > 1 ? '<br>' + S.tph.map(x => argent(x.v, S.cur) + (x.d ? t(' dès le ', ' from ') + dComplet(x.d) : t(' au départ', ' at first'))).join(', ') : ''}</small></label>` : ''}<div class="duo"><label class="ch"><span>${t('Heures visées par semaine', 'Target hours a week')}</span><input class="e" name="hs" inputmode="decimal" value="${S.hs || ''}"></label><label class="ch"><span>${t('Temps et demi après', 'Time and a half after')}</span><input class="e" name="vb" inputmode="decimal" value="${S.vb}"></label></div><p class="petit gris">${t('Au Québec, la semaine normale est de 40 heures pour la plupart des emplois ; au-delà, la majoration est de 50 %.', 'In Quebec, the standard week is 40 hours for most jobs; beyond that the premium is 50%.')}</p></form>`, pied: `<button class="btn" data-a="tmReg">${t('Enregistrer', 'Save')}</button>` });
 A.tmReg = () => F.tmReg($('#ftm')); F.tmReg = f => { const v = borne(nombre(f.tp.value), 0, 10000), j = f.td && _d(f.td.value) || auj(); if (v !== S.tp) { if (!v || !S.tp) S.tph = []; else { if (!S.tph.length) S.tph = [{ d: '', v: S.tp }]; S.tph = S.tph.filter(x => !x.d || x.d < j); if (S.tph[S.tph.length - 1].v !== v) S.tph.push({ d: j, v }); } S.tp = v; } S.hs = borne(nombre(f.hs.value), 0, 168); S.vb = borne(nombre(f.vb.value) || 40, 1, 168); fermer(() => { valider(); avis(t('Enregistré', 'Saved')); }); };
 
 /* ---------- 9.4 Équipe : horaire, employés, congés ---------- */
@@ -3527,7 +3529,7 @@ A.guideOk = d => { const p = d.x.split(':'), f = () => p[0] === 'neuf' ? ouvrirF
 
 /* ---------- 11.5 Premiers pas ----------
    Un seul écran au départ, puis la visite, puis une petite liste d'étoiles à allumer sur l'accueil. */
-A.profil = d => { S.pf = d.x; S.vu = VERSION; S.tu = 0; S.pp.d = auj(); if (d.x === 'pro') S.av = 'sem'; ag.v = S.av; ag.d = auj(); appliquer(); sauver(); ouvrirApp(); accueillir(); };
+A.profil = d => { S.pf = d.x; S.vu = VERSION; S.tu = 0; S.pp.d = auj(); if (d.x === 'pro') S.av = vueTravail(); ag.v = S.av; ag.d = auj(); appliquer(); sauver(); ouvrirApp(); accueillir(); };
 function accueillir() {
   const pro = S.pf === 'pro';
   feuille({
@@ -3693,7 +3695,7 @@ function exemple(pf) {
     const cl1 = { id: id(), n: 'Nadia Tremblay', co: t('Boulangerie du Phare', 'Lighthouse Bakery'), ph: '418 555-0140', sv: td, ds: t('Veut passer à deux livraisons par semaine.', 'Wants to move to two deliveries a week.') }, cl2 = { id: id(), n: 'Olivier Fortin', co: t('Traiteur Fortin', 'Fortin Catering'), ph: '418 555-0141', em: 'olivier@example.com', ad: '12, rue des Pins' };
     const p1 = id(), p2id = id(), tm = []; for (let i = 1; i < 26; i++) { const d = j(-i); if (jourSem(d) > 4) continue; const a = 440 + Math.round(h01() * 6) * 5; tm.push({ id: id(), d, e: d, a: heure(a), b: heure(a + 480 + Math.round(h01() * 10) * 6), ps: 30, pj: i % 4 ? '' : p1 }); }
     return Object.assign(E, {
-      pn: 'Sam', mt: 'gest', tp: 29.5, hs: 37.5, tk: .6, eq, sh, tm, av: 'sem',
+      pn: 'Sam', mt: 'gest', tp: 29.5, hs: 37.5, tk: .6, eq, sh, tm, av: vueTravail(),
       cg: [{ id: id(), e: eq[3].id, k: 'vac', d: j(9), df: j(13), st: 'att' }, { id: id(), e: eq[0].id, k: 'fam', d: j(5), df: j(5), st: 'ok' }, { id: id(), e: eq[1].id, k: 'mal', d: j(-12), df: j(-11), st: 'ok' }],
       sc: [{ id: id(), k: 'travail', t: t('Gérance', 'Management'), a: '07:30', b: '16:00', dys: [0, 1, 2, 3, 4], r: t('Café Étoile', 'Star Café') }, { id: id(), k: 'repas', t: t('Souper', 'Dinner'), a: '17:30', b: '18:15', dys: [0, 1, 2, 3, 4, 5, 6] }, { id: id(), k: 'sport', t: t('Gym', 'Gym'), a: '18:45', b: '19:45', dys: [1, 3] }, { id: id(), k: 'sommeil', t: t('Sommeil', 'Sleep'), a: '22:30', b: '06:00', dys: [0, 1, 2, 3, 4, 5, 6] }],
       ev: [{ id: id(), t: t('Réunion d’équipe', 'Team meeting'), d: td, h: '14:30', he: '15:15', ty: 'meet', p: t('Arrière-salle', 'Back room') }, { id: id(), t: t('Appel avec le fournisseur de café', 'Call with coffee supplier'), d: j(1), h: '10:00', he: '10:30', ty: 'call' }, { id: id(), t: t('Entrevue, poste de serveur', 'Interview, server position'), d: j(2), h: '13:00', he: '13:45', ty: 'meet' }, { id: id(), t: t('Remettre la paie', 'Submit payroll'), d: j(3), ty: 'dead' }, { id: id(), t: t('Inspection des extincteurs', 'Fire extinguisher inspection'), d: j(8), h: '09:00', ty: 'rdv' }],
@@ -4105,7 +4107,7 @@ async function inscrire(faire) {
 }
 function compteCree(cpt, sans) {
   stock.ecrire(CLE_COMPTE, _j(cpt)); stock.ecrire(CLE_RELIER_VU, '1'); const suite = () => { if (sans) setTimeout(accueillir, 60); else if (vue === 'set') rendre(); };
-  if (sans) { S.vu = VERSION; S.tu = 0; S.pp.d = auj(); if (S.pf === 'pro') S.av = 'sem'; ag.v = S.av; ag.d = auj(); appliquer(); sauver(); ouvrirApp(); scrollTo(0, 0); }
+  if (sans) { S.vu = VERSION; S.tu = 0; S.pp.d = auj(); if (S.pf === 'pro') S.av = vueTravail(); ag.v = S.av; ag.d = auj(); appliquer(); sauver(); ouvrirApp(); scrollTo(0, 0); }
   if (cpt.t === 'g') { fermer(() => { avis(t('Ton compte est prêt', 'Your account is ready')); suite(); }); return; } feuilleSecours(true, suite);
 }
 function feuilleSecours(neuf, suite) {
@@ -4113,6 +4115,13 @@ function feuilleSecours(neuf, suite) {
   feuille({ t: neuf ? t('Ton compte est prêt', 'Your account is ready') : t('Ton code de secours', 'Your recovery code'), h: `<p style="margin-bottom:14px">${t('Garde ce code en lieu sûr. Si tu oublies ton mot de passe, c’est lui qui ouvrira ton agenda.', 'Keep this code somewhere safe. If you forget your password, this is what will open your planner.')}</p><p class="code-l" translate="no">${montrerCode(l.c)}</p><button class="btn s l" data-a="relierCopier" style="margin-top:8px">${ic('copier')}${t('Copier le code', 'Copy the code')}</button><p class="petit gris" style="margin-top:14px">${t('Ne le donne à personne. Tu le retrouveras dans Réglages, « Mon code de secours ».', 'Don’t share it with anyone. You’ll find it in Settings, “My recovery code”.')}</p>`, pied: `<button class="btn" data-a="fermer">${t('C’est noté', 'Got it')}</button>`, ferme: suite });
 }
 A.cptSecours = () => feuilleSecours(false);
+/* Trois jours après l'inscription, une seule question : le code est-il noté ? Avec Google il n'y a pas de mot de passe, donc rien à perdre.
+   d : premier jour vu sur cet appareil, ok : c'est noté. Les deux restent ici, à côté du compte. */
+function carteSecours() {
+  if (enDemo) return ''; const c = monCompte(); if (!c || c.t !== 'm' || c.ok) return ''; if (!_d(c.d)) { c.d = auj(); stock.ecrire(CLE_COMPTE, _j(c)); return ''; } if (ecart(c.d, auj()) < 3) return '';
+  return `<div class="carte conseil"><div class="ct"><h2>${t('As-tu noté ton code de secours ?', 'Did you save your recovery code?')}</h2></div><p style="margin-bottom:12px">${t('Si tu oublies ton mot de passe, c’est le seul moyen d’ouvrir ton agenda sur un nouvel appareil. Personne ne peut te le redonner.', 'If you forget your password, it’s the only way to open your planner on a new device. Nobody can give it back to you.')}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-a="cptSecours">${ic('bouclier')}${t('Revoir mon code', 'See my code')}</button><button class="btn s p" data-a="secoursOk">${t('Oui, il est noté', 'Yes, it’s saved')}</button></div></div>`;
+}
+A.secoursOk = () => { const c = monCompte(); if (c) { c.ok = 1; stock.ecrire(CLE_COMPTE, _j(c)); } rendre(); };
 
 /* Le compte a rendu le code : on ouvre l'agenda, avec les mêmes choix que pour relier un appareil */
 function compteOuvert(cpt) {
@@ -4285,7 +4294,7 @@ A.gpRejoindre = async (code, nom) => {
 A.gpRejoindreOk = () => F.gpRejoindre();
 F.gpRejoindre = () => gpFaire(async () => {
   const pn = $('#gp-pn').value.trim().slice(0, 30), pf = $('#gp-pf [aria-pressed=true]'), neuf = !S.pf; if (!pn) { gpErreur(t('Écris ton prénom, pour que les autres te reconnaissent.', 'Type your first name so the others know it’s you.')); $('#gp-pn').focus(); return; } if (!_gpVu) return;
-  S.pn = pn; const g = nettoyerItem('gp', Object.assign({ id: nid(), n: _gpVu.n, c: _gpVu.c, act: lireAct() }, nouvelleCarte())); await gpEcrire(g, true); _gpVu = null; if (neuf) { S.pf = pf && pf.dataset.x === 'pro' ? 'pro' : 'etu'; S.vu = VERSION; S.tu = 2; S.pp.d = auj(); if (S.pf === 'pro') S.av = 'sem'; ag.v = S.av; ag.d = auj(); appliquer(); }
+  S.pn = pn; const g = nettoyerItem('gp', Object.assign({ id: nid(), n: _gpVu.n, c: _gpVu.c, act: lireAct() }, nouvelleCarte())); await gpEcrire(g, true); _gpVu = null; if (neuf) { S.pf = pf && pf.dataset.x === 'pro' ? 'pro' : 'etu'; S.vu = VERSION; S.tu = 2; S.pp.d = auj(); if (S.pf === 'pro') S.av = vueTravail(); ag.v = S.av; ag.d = auj(); appliquer(); }
   S.gp.push(g); S.mo.am = 1; am.g = String(g.id); sauver(); gpGarder(); fermer(() => { if (html.dataset.etat === 'visite') ouvrirApp(); aller('am'); rendre(); avis(t('Tu es dans « ' + g.n + ' »', 'You’re in “' + g.n + '”')); gpMaj(true); });
 });
 A.gpVoir = d => {
