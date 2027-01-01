@@ -143,17 +143,17 @@ input[type=date].e,input[type=time].e{min-width:0;min-height:48px}input::-webkit
 body.clavier #bas,body.clavier #app::after{display:none}
 /* Un voile sous la barre, pour que le texte ne dépasse pas dessous */
 #app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--bas) + 30px);z-index:24;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--fond) 62%)}
-/* Barre du bas : elle flotte, foncée ; l'étoile montre où l'on est, le + est jaune */
+/* Barre du bas : elle flotte, foncée. Le + jaune est au centre, deux pages de chaque côté ; l'étoile montre où l'on est */
 #bas{position:fixed;left:12px;right:12px;bottom:calc(var(--bas) + 10px);z-index:25;max-width:520px;margin:auto;background:#12201A;border-radius:26px;box-shadow:0 10px 30px rgba(8,22,16,.32)}body[data-pf=pro] #bas{border-radius:17px}html[data-theme=dark] #bas{background:#25332D;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#bas>div{display:flex;height:var(--nav);align-items:stretch;padding:0 4px}
+#bas>div{display:flex;height:var(--nav);align-items:stretch;padding:0 4px}#bas .cx{flex:1 1 0;min-width:0;display:flex}
 #bas button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 .74rem var(--ff);color:rgba(255,255,255,.78);min-width:0;position:relative}
 #bas button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bas .i{width:1.45rem;height:1.45rem}#bas button[aria-current]{color:#fff;font-weight:700}#bas button[aria-current] .i{stroke-width:2.5}
 #bas button[aria-current]::before{content:"";position:absolute;top:-9px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z' fill='%23FCD116' stroke='%2312201A' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-#bas .ajout{flex:none;width:70px}#bas .ajout b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#FCD116;color:#12201A}body[data-pf=pro] #bas .ajout b{border-radius:13px}#bas .ajout .i{width:1.65rem;height:1.65rem;stroke-width:2.6}#bas button:focus-visible{outline-color:#FCD116;outline-offset:-3px}
+#bas .ajout{flex:none;width:78px;margin-top:-12px}#bas .ajout b{display:grid;place-items:center;width:60px;height:60px;margin-top:-10px;border-radius:50%;background:#FCD116;color:#12201A;box-shadow:0 0 0 5px #12201A}html[data-theme=dark] #bas .ajout b{box-shadow:0 0 0 5px #25332D}body[data-pf=pro] #bas .ajout b{border-radius:17px}#bas .ajout .i{width:2rem;height:2rem;stroke-width:2.5}#bas .ajout:focus-visible{outline:0}#bas .ajout:focus-visible b{outline:3px solid #12201A;outline-offset:-8px}#bas button:focus-visible{outline-color:#FCD116;outline-offset:-3px}
 #cote{display:none}
 #demo{display:flex;align-items:center;gap:10px;background:var(--y);color:#3b3000;padding:7px 8px 7px 16px;font:600 .92rem var(--ff)}#demo span{flex:1}#demo button{background:#3b3000;color:#fff;border-radius:var(--ray-b);padding:7px 14px;min-height:36px;font:600 .88rem var(--ff);white-space:nowrap}
-#maj{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--bas) + 24px);z-index:30;background:var(--encre);color:var(--fond);border-radius:var(--ray);padding:10px 10px 10px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--ombre);max-width:520px;margin:auto}#maj span{flex:1}
+#maj{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--bas) + 36px);z-index:30;background:var(--encre);color:var(--fond);border-radius:var(--ray);padding:10px 10px 10px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--ombre);max-width:520px;margin:auto}#maj span{flex:1}
 
 /* ===== 4. Cartes, listes ===== */
 .carte{background:var(--carte);border-radius:var(--ray);padding:16px;margin-bottom:14px}
@@ -306,7 +306,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:.92rem}.tb th,.tb td{padd
 .f-t{display:flex;align-items:center;gap:8px;padding:14px 10px 8px 20px;flex:none;touch-action:none}.f-t h2{flex:1;font-size:1.32rem;font-weight:700}
 .f-c{overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 18px;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
 .f-p{flex:none;display:flex;gap:8px;padding:12px 20px calc(12px + var(--bas));border-top:1px solid var(--trait);align-items:center}.f-p .btn:not(.ib):not(.t){flex:1}
-#avis{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--bas) + 26px);z-index:70;display:flex;justify-content:center;pointer-events:none}
+#avis{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + var(--bas) + 36px);z-index:70;display:flex;justify-content:center;pointer-events:none}
 #voile.ici~#avis{top:calc(var(--haut) + 14px);bottom:auto}#avis div{pointer-events:auto;display:flex;align-items:center;gap:14px;background:var(--encre);color:var(--fond);padding:12px 18px;border-radius:var(--ray2);box-shadow:var(--ombre);max-width:480px;font-weight:500;animation:monte .22s}#avis .r{background:var(--r);color:#fff}html[data-theme=dark] #avis .r{color:#2b0709}#avis button{font:700 .98rem var(--ff);color:var(--y);min-height:32px;padding:0 4px}html[data-theme=dark] #avis button{color:#00624B}
 /* Une poignée : la feuille se tire vers le bas. Clavier ouvert, tout s'amincit pour laisser la place au champ */
 @media(max-width:759px){.feuille{position:relative;padding-top:6px}.feuille::before{content:"";position:absolute;left:50%;top:7px;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--gris);opacity:.4}}
@@ -369,7 +369,7 @@ textarea.page{width:100%;border:0;background:none;resize:none;min-height:44vh;fo
   #demo{grid-column:1/-1;grid-row:1}#tete{grid-row:2}#vue{grid-row:3}#pied{grid-row:4}#cote{display:flex;flex-direction:column;gap:2px;grid-row:2/span 3;grid-column:1;position:sticky;top:3px;height:calc(100vh - 3px);overflow-y:auto;padding:16px 12px;border-right:1px solid var(--trait);background:var(--carte);scrollbar-width:thin}
   #cote .marque{flex:none;padding:0 8px 14px}#cote .btn{margin-bottom:12px}#cote h2{font:600 .86rem var(--ff);color:var(--gris);padding:14px 12px 4px}#cote button.nv{display:flex;align-items:center;gap:11px;min-height:40px;padding:6px 12px;border-radius:10px;font:500 .98rem var(--ff);color:var(--encre);width:100%}#cote button.nv .i{color:var(--gris)}#cote button.nv[aria-current]{background:var(--g-doux);color:var(--g);font-weight:700}#cote button.nv[aria-current] .i{color:var(--g)}#cote button.nv span{flex:1}
   #cote,#cote *{transition:none!important}#cote .nv span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cote .pl{display:flex;flex-direction:column;gap:inherit}#cote.court .pl{margin-top:3px}#cote:not(.court) .pl>.nv:first-child{min-height:0;padding:14px 12px 4px;font:600 .86rem var(--ff);color:var(--gris);background:none}#cote:not(.court) .pl>.nv:first-child .i{display:none}#cote:not(.court) .pl>.nv:first-child:hover,#cote:not(.court) .pl>.nv:first-child[aria-current]{color:var(--g)}#cote.court .pl>.nv:not(:first-child):not([aria-current]){display:none}
-  #cote.mi,#cote.serre{gap:0;padding-top:9px;padding-bottom:5px}#cote.mi .marque,#cote.serre .marque{padding-bottom:8px}#cote.mi .btn,#cote.serre .btn{min-height:40px;margin-bottom:6px}#cote.mi h2,#cote.serre h2,#cote.mi:not(.court) .pl>.nv:first-child,#cote.serre:not(.court) .pl>.nv:first-child{padding-top:7px;padding-bottom:2px}#cote.mi button.nv{min-height:37px}#cote.serre button.nv{min-height:32px;padding-top:3px;padding-bottom:3px}#tete [data-v=plus]{display:none}
+  #cote.mi,#cote.serre{gap:0;padding-top:9px;padding-bottom:5px}#cote.mi .marque,#cote.serre .marque{padding-bottom:8px}#cote.mi .btn,#cote.serre .btn{min-height:40px;margin-bottom:6px}#cote.mi h2,#cote.serre h2,#cote.mi:not(.court) .pl>.nv:first-child,#cote.serre:not(.court) .pl>.nv:first-child{padding-top:7px;padding-bottom:2px}#cote.mi button.nv{min-height:37px}#cote.serre button.nv{min-height:32px;padding-top:3px;padding-bottom:3px}#tete .rv{display:none}
   #tete,#onglets,#vue,#pied{grid-column:2;width:100%}#tete{height:68px;padding:0 24px 0 32px;top:3px}#tete h1{font-size:1.8rem}#onglets{display:none}.gh-t{top:71px}#vue{padding:4px 32px 40px;margin:0 auto}#bas,#app::after{display:none}#pied{padding-bottom:22px}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.cols>div{min-width:0;display:block}.agd{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}#avis{bottom:24px;left:236px}#maj{bottom:20px;left:auto;right:20px}.hero{margin:0 0 18px;padding:24px 28px 22px;border-radius:26px}body[data-pf=pro] .hero{border-radius:14px}.h-n>b{font-size:3.3rem}.h-n{margin:18px 0 26px}.lg-m{display:none}.ruban.grand{--h:48px}.cols .carte{margin-bottom:18px}.panneau{margin-bottom:18px}
 }
@@ -383,10 +383,10 @@ textarea.page{width:100%;border:0;background:none;resize:none;min-height:44vh;fo
 /* Téléphone couché : on rend la hauteur au contenu, et on reste à côté de l'encoche */
 #app,#vitrine{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 @media(max-height:480px) and (min-width:560px) and (max-width:999px){:root{--nav:50px}#tete{height:50px}#onglets{position:static}.gh-t{top:calc(var(--haut) + 53px)}.h-n{margin:12px 0 22px}
-  #bas{max-width:580px;bottom:calc(var(--bas) + 6px)}#bas button{flex-direction:row;gap:7px}#bas .ajout b{width:42px;height:42px}
+  #bas{max-width:580px;bottom:calc(var(--bas) + 6px)}#bas button{flex-direction:row;gap:7px}#bas .ajout{margin-top:0}#bas .ajout b{width:42px;height:42px;margin-top:0}#bas .ajout .i{width:1.6rem;height:1.6rem}
   #voile{align-items:flex-end;padding:0}.feuille,body[data-pf=pro] .feuille{max-height:calc(100% - 8px);border-radius:20px 20px 0 0}.feuille.plein{height:calc(100% - 8px)}}
 /* Zoom à 200 % ou fenêtre très basse, avec une souris : la barre s'amincit et le haut défile, pour laisser de la place au contenu */
-@media(max-height:460px) and (max-width:999px) and (hover:hover) and (pointer:fine){:root{--nav:50px}#tete,#onglets{position:static}.gh-t{top:3px}#bas button span{position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)}#bas .ajout b{width:40px;height:40px}#bas button[aria-current]::before{top:-7px}}
+@media(max-height:460px) and (max-width:999px) and (hover:hover) and (pointer:fine){:root{--nav:50px}#tete,#onglets{position:static}.gh-t{top:3px}#bas button span{position:absolute;width:1px;height:1px;clip:rect(0 0 0 0)}#bas .ajout{margin-top:0}#bas .ajout b{width:40px;height:40px;margin-top:0}#bas .ajout .i{width:1.6rem;height:1.6rem}#bas button[aria-current]::before{top:-7px}}
 /* ===== Petits gestes : ce qu'on touche répond tout de suite, en moins d'un quart de seconde ===== */
 body[data-v=home] #tete{transition:none}.coche svg,.feuille{transition-duration:.22s}
 .li-c,.matc,.gm button,.panneau button,.tissu button,.nt,.compte,.hero button,.info,.tuile,.bl,.quart,.cj,#bas button{transition:opacity .16s}.li-c:active,.matc:active,.gm button:active,.panneau button:active,.tissu button:active,.nt:active,button.compte:active,.hero button:active,button.info:active,.tuile:active,.bl:active,.quart:active,.cj:active,#bas button:active{opacity:.55;transition:none}
@@ -569,7 +569,7 @@ html.ap-on{--haut:calc(env(safe-area-inset-top,0px) + 48px)}html.ap-on .bande{he
 .ap-ro{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:50%;background:var(--creux);color:inherit;transition:background .15s,transform .1s}.ap-bt .i{width:1.5rem;height:1.5rem}.ap-bt[aria-checked=true] .ap-ro{background:#fff;color:#12201A}.ap-bt.r .ap-ro{background:#CE1126;color:#fff}.ap-bt:active .ap-ro{transform:scale(.94)}body[data-pf=pro] .ap-ro{border-radius:16px}
 @media(hover:hover){.ap-bt:hover .ap-ro{filter:brightness(1.18)}.ap-bt[aria-checked=true]:hover .ap-ro{filter:brightness(.9)}#appel .ib:hover{background:var(--creux)}}
 @media(max-width:359px){.ap-ro{width:52px;height:52px}.ap-bt{font-size:.78rem}.ap-b{gap:0;padding:10px 6px calc(10px + var(--bas))}}
-#ap-sonne~#avis{top:auto!important;bottom:calc(var(--nav) + var(--bas) + 30px)!important}html.ap-grand #avis{top:auto;bottom:calc(126px + var(--bas));left:12px}
+#ap-sonne~#avis{top:auto!important;bottom:calc(var(--nav) + var(--bas) + 36px)!important}html.ap-grand #avis{top:auto;bottom:calc(126px + var(--bas));left:12px}
 /* Écran large : on range les visages à côté plutôt que dessous */
 @media(min-width:700px) and (min-height:481px),(orientation:landscape){
   .ap-g[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.ap-g[data-n="5"],.ap-g[data-n="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}.ap-g[data-n="5"]>*,.ap-g[data-n="6"]>*{grid-column:span 2}.ap-g[data-n="5"] [data-r="3"],.ap-g[data-n="5"] [data-r="4"]{grid-column:span 3}
@@ -680,6 +680,23 @@ body.calme .tu-s *,body.calme .tu-s ::before,body.calme .tu-s ::after{animation:
 .es{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 12px 8px;padding:11px 14px;border-radius:var(--ray2);background:var(--y-doux);color:var(--y-encre)}.es-c{flex:1 1 190px;min-width:0}.es .g-n{margin:0 0 5px}.es .g-n svg{width:16px;height:16px;fill:rgba(74,59,0,.2)}html[data-theme=dark] .es .g-n svg{fill:rgba(255,255,255,.2)}.es .g-n .on svg{fill:var(--y)}.es b{display:block;font:700 1.06rem/1.25 var(--ff)}.es small{display:block;font-size:.92rem;line-height:1.35}
 .es-b{flex:none;display:flex;gap:7px}.es .btn.s{background:rgba(96,80,20,.13);color:inherit}html[data-theme=dark] .es .btn.s{background:rgba(255,255,255,.13)}body.kb .es{padding:7px 14px}body.kb .es-b,body.kb .es .g-n{display:none}
 @media(max-height:480px){.es{padding:6px 12px;margin-bottom:4px}.es .g-n{display:none}}
+/* ===== La rangée : des boutons ronds qu'on glisse du doigt. Les outils sur l'accueil, les actions en haut des réglages ===== */
+.rg{margin:0 -16px 14px}.rg-l{display:flex;overflow-x:auto;overscroll-behavior-x:contain;padding:0 10px;scrollbar-width:none}.rg-l::-webkit-scrollbar{display:none}
+.rg-b{flex:none;width:clamp(4rem,calc((100vw - 10px)/5.45),5.2rem);display:grid;justify-items:center;align-content:start;gap:6px;padding:6px 1px 4px;font:600 .76rem/1.15 var(--ff);text-align:center;border-radius:var(--ray2)}
+.rg-b>span:last-child{margin:0 -5px;max-width:calc(100% + 10px);overflow-wrap:break-word;overflow-wrap:anywhere}.rg-b .rond{width:52px;height:52px;transition:transform .12s}.rg-b .rond .i{width:1.55rem;height:1.55rem}body[data-pf=pro] .rg-b .rond{border-radius:15px}.rg-b:active .rond{transform:scale(.92)}
+.rg-b .nb{position:absolute;top:-3px;right:-5px;margin:0;box-shadow:0 0 0 2px var(--fond)}.rg-b.tout .rond{--k:var(--gris)}html[data-theme=dark] .rg-b .rond .i{filter:brightness(1.45)}
+@media(hover:hover){.rg-b:hover .rond::before{opacity:.24}}
+html[data-fond] .rg{margin:0 0 14px;padding:10px 0 8px;background:var(--carte);border-radius:var(--ray);overflow:hidden}html[data-fond] .rg-b .nb{box-shadow:0 0 0 2px var(--carte)}html[data-fond] .rg-b{width:clamp(3.6rem,calc((100vw - 42px)/4.5),5.2rem)}
+/* La pastille, quand on est dans les réglages */
+#tete [aria-current] .moi{box-shadow:0 0 0 2px var(--fond),0 0 0 4.5px var(--y)}
+@media(min-width:1000px){.rg{margin:0 -8px 18px}.rg-l{padding:0;gap:6px}}
+/* Du nouveau : l'accueil en petit. Le + va au centre, les outils montent, l'aide et la sauvegarde passent derrière la pastille */
+#tu[data-k=barre] .tu-s{justify-content:flex-start;padding:0 0 16px;background:var(--carte);box-shadow:inset 0 0 0 1.5px var(--trait)}.tu-hp{display:flex;align-items:center;gap:10px;padding:14px 16px 16px;background:#0D4636;color:#fff;border-radius:0 0 22px 22px}.tu-hp b{flex:1;font:700 1.16rem/1.2 var(--ff)}.tu-hp .moi{position:relative;background:rgba(255,255,255,.2);color:#fff;box-shadow:0 0 0 2.5px #FCD116}
+.tu-rg{display:flex;justify-content:center;gap:clamp(6px,2.6vw,14px);padding:0 16px;margin-top:14px}.tu-sq{flex:1 1 0;min-height:0;max-height:7.4rem;margin:12px 16px auto;border-radius:18px;background:var(--creux);opacity:.55}.tu-rg .rond{flex:0 1 48px;width:auto;min-width:0;height:auto;aspect-ratio:1;background:var(--carte)}html[data-theme=dark] .tu-rg .rond .i{filter:brightness(1.45)}
+.tu-bb{position:relative;display:flex;align-items:center;width:calc(100% - 28px);max-width:340px;height:60px;margin:auto auto 0;border-radius:26px;background:#12201A;color:rgba(255,255,255,.78)}body[data-pf=pro] .tu-bb{border-radius:16px}html[data-theme=dark] .tu-bb{background:#25332D}
+.tu-bb i,.tu-bb em{position:relative;flex:1 1 0;display:grid;place-items:center}.tu-bb .i{width:1.45rem;height:1.45rem}.tu-bb i.la{color:#fff}.tu-bb i.la svg:first-child{position:absolute;top:-27px;width:19px;height:19px;fill:#FCD116;stroke:#12201A;stroke-width:1.7}
+.tu-bb b{flex:none;display:grid;place-items:center;width:56px;height:56px;margin:-18px 9px 0;border-radius:50%;background:#FCD116;color:#12201A;box-shadow:0 0 0 5px #12201A;z-index:1}html[data-theme=dark] .tu-bb b{box-shadow:0 0 0 5px #25332D}body[data-pf=pro] .tu-bb b{border-radius:16px}.tu-bb b .i{width:1.85rem;height:1.85rem;stroke-width:2.5}.tu-bb em{position:absolute;top:50%;left:91.7%;margin:-.725rem;opacity:0}
+.tu-vo{position:absolute!important;top:50%;left:50%;display:grid;place-items:center;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--g);color:var(--sur-g);opacity:0;z-index:2}.tu-vo .i{width:1.1rem;height:1.1rem}@media(max-height:640px){.tu-sq{visibility:hidden}}@media(max-height:560px) and (min-width:560px){.tu-rg{gap:9px}}
 </style>
 </head>
 <body data-pf="etu">
@@ -925,7 +942,7 @@ body.calme .tu-s *,body.calme .tu-s ::before,body.calme .tu-s ::after{animation:
 /* =====================================================================
    1. OUTILS : dates, texte, nombres, langue
    ===================================================================== */
-const VERSION = '3.0';
+const VERSION = '3.1', EDITION = '3.1'; // VERSION change quand il y a du nouveau à montrer, EDITION à chaque correction
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
@@ -2088,6 +2105,7 @@ const MODULES = {
   cp: { ic: 'bulle', n: ['Groupes', 'Groups'], q: ['Discuter, partager les examens et les documents', 'Chat, share exams and documents'] },
   dec: { ic: 'ecole', n: ['Découvrir', 'Discover'], q: ['Les groupes ouverts, école par école', 'Open groups, school by school'] },
   srv: { ic: 'magasin', n: ['Services', 'Services'], q: ['Logement, livres, tutorat, covoiturage', 'Housing, books, tutoring, rides'] },
+  gardien: { ic: 'bouclier', n: ['Gardien', 'Keeper'], q: ['Ouvrir le réseau, regarder les signalements', 'Open the network, look at reports'] },
   td: { ic: 'coche', n: ['À faire', 'To do'], fixe: 1 },
   hw: { ic: 'crayon', n: ['Devoirs', 'Homework'], q: ['Travaux à remettre', 'Assignments to hand in'] },
   ex: { ic: 'examen', n: ['Examens', 'Exams'], q: ['Compte à rebours et plan de révision', 'Countdown and study plan'] },
@@ -2136,7 +2154,7 @@ function parDefaut(k) {
   if (S.pf === 'pro' && S.mt && METIERS[S.mt].m.includes(k)) return true;
   return (DONNEES_DE[k] || [k]).some(c => S[c] && S[c].length && !(k === 'sub' && S.pf === 'pro')); // des données existent déjà : on ne les cache pas
 }
-const actif = k => { const m = MODULES[k]; if (k === 'cp' && !campusPret() || (k === 'dec' || k === 'srv') && !(campusPret() && reseauOuvert())) return false; return !!m && (!!m.fixe || (S.mo[k] != null ? !!S.mo[k] : parDefaut(k))); };
+const actif = k => { const m = MODULES[k]; if (k === 'gardien') return campusPret() && rzTient(); if (k === 'cp' && !campusPret() || (k === 'dec' || k === 'srv') && !(campusPret() && reseauOuvert())) return false; return !!m && (!!m.fixe || (S.mo[k] != null ? !!S.mo[k] : parDefaut(k))); };
 
 function groupes() {
   const pro = S.pf === 'pro', g = pro ? [
@@ -2144,18 +2162,18 @@ function groupes() {
     { id: 'agenda', ic: 'agenda', n: ['Agenda', 'Planner'], v: ['cal', 'sc', 'am'] },
     { id: 'travail', ic: 'travail', n: ['Travail', 'Work'], v: ['td', 'pj', 'tm', 'cl', 'mn'] },
     { id: 'equipe', ic: 'equipe', n: ['Équipe', 'Team'], v: ['cp', 'sh', 'eq', 'cg'] },
-    { id: 'plus', ic: 'grille', n: ['Plus', 'More'], v: ['bud', 'fa', 'ct', 'iv', 'km', 'go', 'hb', 'st', 'no', 'pom', 'dec', 'srv', 'sub', 'hw', 'ex', 'rv', 'fc', 'ab', 'ac'] }
+    { id: 'plus', ic: 'grille', n: ['Mes outils', 'My tools'], c: ['Outils', 'Tools'], v: ['bud', 'ct', 'no', 'hb', 'pom', 'go', 'st', 'fa', 'iv', 'km', 'dec', 'srv', 'gardien', 'sub', 'hw', 'ex', 'rv', 'fc', 'ab', 'ac'] }
   ] : [
     { id: 'home', ic: 'accueil', n: ['Accueil', 'Home'], v: ['home'] },
     { id: 'agenda', ic: 'agenda', n: ['Agenda', 'Planner'], v: ['cal', 'sc', 'td', 'am'] },
     { id: 'etudes', ic: 'etudes', n: ['Études', 'Studies'], v: ['hw', 'ex', 'fc', 'sub', 'rv', 'ab'] },
-    { id: 'campus', ic: 'bulle', n: ['Campus', 'Campus'], v: ['cp', 'dec', 'srv'] },
-    { id: 'plus', ic: 'grille', n: ['Plus', 'More'], v: ['bud', 'hb', 'go', 'st', 'ac', 'no', 'pom', 'cl', 'tm', 'pj', 'mn', 'sh', 'eq', 'cg', 'ct', 'fa', 'iv', 'km'] }
+    { id: 'campus', ic: 'bulle', n: ['Campus', 'Campus'], v: ['cp', 'dec', 'srv', 'gardien'] },
+    { id: 'plus', ic: 'grille', n: ['Mes outils', 'My tools'], c: ['Outils', 'Tools'], v: ['bud', 'hb', 'no', 'pom', 'go', 'st', 'ac', 'cl', 'tm', 'pj', 'mn', 'sh', 'eq', 'cg', 'ct', 'fa', 'iv', 'km'] }
   ];
   g.forEach(x => { if (x.id !== 'home') x.v = x.v.filter(actif); });
   return g.filter(x => x.v.length || x.id === 'plus');
 }
-const groupeDe = v => { const g = groupes(); v = v === 'sa' ? 'cp' : v === 'gardien' ? 'dec' : v; return g.find(x => x.v.includes(v)) || g[g.length - 1]; };
+const groupeDe = v => { const g = groupes(), ou = x => g.find(y => y.v.includes(x)); return ou(v === 'sa' ? 'cp' : v) || (v === 'gardien' && (ou('dec') || ou('cp'))) || g[g.length - 1]; };
 
 /* ---------- 5.2 Navigation ----------
    Le bouton retour du téléphone ferme d'abord la feuille ouverte,
@@ -2164,6 +2182,11 @@ const VUES = Object.create(null), A = {}, C = {}, I = {}, F = {}; // vues, clics
 let vue = 'home', feuilleOuverte = null, _suite = null, _histo = true, _recule = 0;
 const enchainer = f => { const g = _suite; _suite = g ? () => { g(); f(); } : f; };
 const _dernier = {};
+let _rgX = [0, 0]; // jusqu'où la rangée des outils est glissée
+/* La barre du bas : quatre pages, deux de chaque côté du +. S'il en manque une, « Outils » prend sa place */
+const pagesBas = g => { const l = g.filter(x => x.id !== 'plus'); return l.length < 4 ? l.concat(g.find(x => x.id === 'plus')) : l; };
+/* De gauche à droite : l'accueil, ses outils, puis les autres pages de la barre */
+const ordrePages = () => { const g = groupes(), o = g.find(x => x.id === 'plus'); return ['home', 'plus'].concat(o.v, ...g.filter(x => x !== o && x.id !== 'home').map(x => x.v), 'set'); };
 const etatH = () => { try { return history.state || {}; } catch (e) { return {}; } };
 const pousser = s => { if (!_histo) return; try { history.pushState(s, ''); } catch (e) { _histo = false; } };
 const remplacer = s => { if (!_histo) return; try { history.replaceState(s, ''); } catch (e) { _histo = false; } };
@@ -2184,7 +2207,7 @@ function montrer(v, o) {
   if (change && av && av.sortie) av.sortie(); if (change && VUES[v].entree) VUES[v].entree();
   rendre(); if (change || (o && o.haut)) scrollTo(0, 0);
   /* la page arrive du côté où l'on va : de la droite vers un onglet plus loin, de la gauche en revenant */
-  if (change) { const z = $('#vue'), r = groupes().reduce((a, g) => a.concat(g.id === 'plus' ? 'plus' : [], g.v), []).concat('set').indexOf(v), dx = r < montrer.r ? -16 : 16; montrer.r = r; z.focus({ preventScroll: true }); if (!estCalme()) $$('#vue>:not(.hero)').forEach(e => e.animate([{ opacity: 0, transform: `translateX(${e.matches('.hor') ? 0 : dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.2,.8,.3,1)' })); }
+  if (change) { const z = $('#vue'), r = ordrePages().indexOf(v), dx = r < montrer.r ? -16 : 16; montrer.r = r; z.focus({ preventScroll: true }); if (!estCalme()) $$('#vue>:not(.hero)').forEach(e => e.animate([{ opacity: 0, transform: `translateX(${e.matches('.hor') ? 0 : dx}px)` }, { opacity: 1, transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.2,.8,.3,1)' })); }
   if (o && o.ap) o.ap();
 }
 addEventListener('popstate', () => {
@@ -2217,8 +2240,8 @@ function adoucir() {
 }
 function redessiner() {
   if (!S.pf) return; if (VUES[vue].maj && $('#vue').dataset.v === vue && VUES[vue].maj()) { charpente(); return; } adoucir();
-  const z = $('#vue'), act = document.activeElement, id = act && z.contains(act) && act.id, pos = id && /^(?:text|search|textarea)?$/.test(act.type || '') ? act.selectionStart : null, sc = {};
-  $$('[data-sc]', z).forEach(e => sc[e.dataset.sc] = [e.scrollLeft, e.scrollTop]);
+  const z = $('#vue'), act = document.activeElement, id = act && z.contains(act) && act.id, pos = id && /^(?:text|search|textarea)?$/.test(act.type || '') ? act.selectionStart : null, sc = { outils: _rgX };
+  $$('[data-sc]', z).forEach(e => sc[e.dataset.sc] = [e.scrollLeft, e.scrollTop]); _rgX = sc.outils;
   const tape = {}; if (z.dataset.v === vue) $$('input[id]:not([data-c]),textarea[id]', z).forEach(e => { if (!/^(checkbox|radio|range|file|color)$/.test(e.type) && e.value !== e.defaultValue) tape[e.id] = e.value; }); // ce qui est écrit et pas encore enregistré
   z.innerHTML = VUES[vue].h(); z.dataset.v = vue;
   Object.keys(tape).forEach(k => { const e = document.getElementById(k); if (e && e.value === e.defaultValue) e.value = tape[k]; });
@@ -2258,27 +2281,28 @@ function valider() { sauver(); rendre(); pastille(); }
 /* Un champ qu'on quitte en touchant un bouton : on redessine un peu après, sinon le bouton disparaît sous le doigt */
 let _doux = 0; function validerDoux() { sauver(); pastille(); clearTimeout(_doux); _doux = setTimeout(() => { if (S.pf) rendre(); }, 300); }
 
-const titreVue = v => v === 'home' ? '' : v === 'plus' ? t('Plus', 'More') : v === 'set' ? t('Réglages', 'Settings') : v === 'sa' ? saNom() : v === 'gardien' ? t('Gardien du réseau', 'Network keeper') : tr(MODULES[v].n);
-const nbDe = v => { const td = auj(); return v === 'fc' ? srsAReviser(S.fc, td, S.fn).file.length : v === 'hw' ? S.hw.filter(x => !x.done && x.d <= td).length : v === 'td' ? S.td.filter(x => !x.done && x.d && x.d <= td).length : v === 'cg' ? S.cg.filter(x => x.st === 'att').length : v === 'iv' ? S.iv.filter(x => x.mn > 0 && x.q <= x.mn).length : v === 'cp' ? nbCampus() : v === 'dec' ? (actif('dec') ? nbReseau() : 0) : 0; };
+const titreVue = v => v === 'home' ? '' : v === 'plus' ? t('Mes outils', 'My tools') : v === 'set' ? t('Réglages', 'Settings') : v === 'sa' ? saNom() : v === 'gardien' ? t('Gardien du réseau', 'Network keeper') : tr(MODULES[v].n);
+const nbDe = v => { const td = auj(); return v === 'fc' ? srsAReviser(S.fc, td, S.fn).file.length : v === 'hw' ? S.hw.filter(x => !x.done && x.d <= td).length : v === 'td' ? S.td.filter(x => !x.done && x.d && x.d <= td).length : v === 'cg' ? S.cg.filter(x => x.st === 'att').length : v === 'iv' ? S.iv.filter(x => x.mn > 0 && x.q <= x.mn).length : v === 'cp' ? nbCampus() : v === 'dec' ? (actif('dec') ? nbReseau() : 0) : v === 'gardien' ? (actif('gardien') ? rzNote().sg : 0) : 0; };
 function charpente() {
-  const gs = groupes(), g = vue === 'set' ? gs[gs.length - 1] : groupeDe(vue), dansPlus = g.id === 'plus' && vue !== 'plus';
+  const gs = groupes(), g = groupeDe(vue), outils = g.id === 'plus', bas = pagesBas(gs), ici = vue === 'set' ? '' : bas.some(x => x.id === g.id) ? g.id : 'home'; // les outils font partie de l'accueil
   document.title = (vue === 'home' ? '' : titreVue(vue) + ' - ') + 'Jwangenda'; document.body.classList.toggle('plein', vue === 'sa');
   document.body.dataset.v = vue; html.style.setProperty('--hero', _hero); const mc = $('meta[name=theme-color]'); if (mc) mc.content = vue === 'home' && innerWidth < 1000 ? _hero : html.dataset.theme === 'dark' ? '#0D1310' : '#F4F6F5';
-  if (vue === 'sa') saTete(1); else $('#tete').innerHTML = (vue === 'home' ? `<span class="lg-m">${logo()}</span><h1>${salut()}</h1>` : (dansPlus ? `<button class="ib" data-a="aller" data-v="plus" aria-label="${t('Retour', 'Back')}" style="margin-left:-12px">${ic('retour')}</button>` : '') + `<h1>${esc(titreVue(vue))}</h1>`)
+  if (vue === 'sa') saTete(1); else $('#tete').innerHTML = (vue === 'home' ? `<span class="lg-m">${logo()}</span><h1>${salut()}</h1>` : (outils ? `<button class="ib rv" data-a="aller" data-v="home" aria-label="${t('Retour à l’accueil', 'Back to home')}" style="margin-left:-12px">${ic('retour')}</button>` : '') + `<h1>${esc(titreVue(vue))}</h1>`)
     + (GUIDES[vue] ? `<button class="ib" data-a="guide" data-v="${vue}" aria-label="${t('Mode d’emploi', 'How it works')}">${ic('aide')}${S.pp.d && !S.gv[vue] && !enDemo ? '<i class="nouveau"></i>' : ''}</button>` : '')
     + (vue === 'home' ? boutonTheme() : '')
     + `<button class="ib" data-a="chercher" aria-label="${t('Rechercher', 'Search')}">${ic('chercher')}</button>`
-    + `<button class="ib" data-a="aller" data-v="set" aria-label="${t('Réglages', 'Settings')}"><span class="moi">${S.pn ? esc(S.pn.charAt(0).toUpperCase()) : ic('reglages')}</span></button>`;
-  const on = g.id !== 'plus' && g.v.length > 1 && vue !== 'sa';
+    + `<button class="ib" data-a="aller" data-v="set" aria-label="${t('Réglages', 'Settings')}"${vue === 'set' ? ' aria-current="page"' : ''}><span class="moi">${S.pn ? esc(S.pn.charAt(0).toUpperCase()) : ic('reglages')}</span></button>`;
+  const on = g.v.length > 1 && !['sa', 'plus', 'set'].includes(vue);
   $('#onglets').innerHTML = on ? `<div data-sc="ong">${g.v.map(v => { const n = nbDe(v); return `<button data-a="aller" data-v="${v}" ${v === vue ? 'aria-current="page"' : ''}>${tr(MODULES[v].n)}${n ? `<span class="nb">${n}</span>` : ''}</button>`; }).join('')}</div>` : '';
   if (on) { const a = $('#onglets [aria-current]'), d = $('#onglets>div'); if (a) d.scrollLeft = a.offsetLeft - (d.clientWidth - a.clientWidth) / 2; }
-  const bt = x => `<button data-a="groupe" data-g="${x.id}" ${x.id === g.id ? 'aria-current="page"' : ''}>${ic(x.ic)}<span>${tr(x.n)}</span>${(n => n ? `<b class="nb">${n > 99 ? '99+' : n}</b>` : '')(somme(x.v.filter(v => v === 'cp' || v === 'dec'), nbDe))}</button>`, m = Math.ceil(gs.length / 2);
-  $('#bas').innerHTML = `<div>${gs.slice(0, m).map(bt).join('')}<button class="ajout" data-a="ajouter" aria-label="${t('Ajouter', 'Add')}"><b>${ic('plus')}</b></button>${gs.slice(m).map(bt).join('')}</div>`;
-  const nv = v => { const n = v === 'home' ? 0 : nbDe(v); return `<button class="nv" data-a="aller" data-v="${v}" ${v === vue || (v === 'cp' && vue === 'sa') ? 'aria-current="page"' : ''}>${ic(v === 'home' ? 'accueil' : v === 'set' ? 'reglages' : MODULES[v].ic)}<span>${v === 'home' ? t('Accueil', 'Home') : titreVue(v)}</span>${n ? `<b class="nb">${n}</b>` : ''}</button>`; };
+  const bt = x => `<button data-a="groupe" data-g="${x.id}" ${x.id === ici ? 'aria-current="page"' : ''}>${ic(x.ic)}<span>${tr(x.c || x.n)}</span>${(n => n ? `<b class="nb">${n > 99 ? '99+' : n}</b>` : '')(somme((x.id === 'home' && bas.length === gs.length - 1 ? gs.find(y => y.id === 'plus') : x).v.filter(v => v === 'cp' || v === 'dec' || v === 'gardien'), nbDe))}</button>`;
+  const pg = bas.map(bt), m = Math.ceil(pg.length / 2); // deux moitiés égales : le + reste toujours au milieu
+  $('#bas').innerHTML = `<div><span class="cx">${pg.slice(0, m).join('')}</span><button class="ajout" data-a="ajouter" aria-label="${t('Ajouter', 'Add')}"><b>${ic('plus')}</b></button><span class="cx">${pg.slice(m).join('')}</span></div>`;
+  const nv = v => { const n = v === 'home' ? 0 : nbDe(v); return `<button class="nv" data-a="aller" data-v="${v}" ${v === vue || (v === 'cp' && vue === 'sa') ? 'aria-current="page"' : ''}>${ic(v === 'home' ? 'accueil' : v === 'set' ? 'reglages' : MODULES[v].ic)}<span>${v === 'home' ? t('Accueil', 'Home') : v === 'gardien' ? tr(MODULES[v].n) : titreVue(v)}</span>${n ? `<b class="nb">${n}</b>` : ''}</button>`; };
   $('#cote').innerHTML = `<div class="marque">${logo()}Jwangenda</div><button class="btn l" data-a="ajouter">${ic('plus')}${t('Ajouter', 'Add')}</button>` + gs.map(x => x.id === 'home' ? nv('home') : (x.id === 'plus' ? `<div class="pl"><button class="nv" data-a="aller" data-v="plus" ${vue === 'plus' ? 'aria-current="page"' : ''}>${ic('grille')}<span>${tr(x.n)}</span></button>${x.v.map(nv).join('')}</div>` : x.v.length ? `<h2>${tr(x.n)}</h2>` + x.v.map(nv).join('') : '')).join('') + `<h2>${t('Application', 'App')}</h2>${nv('set')}`;
   $('#pied').innerHTML = `<div><button data-a="texte" data-x="vie">${t('Confidentialité', 'Privacy')}</button><button data-a="texte" data-x="cond">${t('Conditions', 'Terms')}</button><button data-a="texte" data-x="apropos">${t('À propos', 'About')}</button></div><span class="sign"><b>Jwangenda</b> by Junior Wandji ${etoile()}</span>`; caler();
 }
-/* La barre de côté tient dans la fenêtre : on serre les lignes, sinon « Plus » se replie. Et la page ouverte y est toujours visible */
+/* La barre de côté tient dans la fenêtre : on serre les lignes, sinon « Mes outils » se replie. Et la page ouverte y est toujours visible */
 function caler() {
   const c = $('#cote'), a = $('[aria-current]', c); ['', 'mi', 'serre', 'court', 'mi court', 'serre court'].some(k => { c.className = k; return c.scrollHeight <= c.clientHeight + 1; });
   if (a && (a.offsetTop < c.scrollTop || a.offsetTop + a.offsetHeight > c.scrollTop + c.clientHeight)) c.scrollTop = a.offsetTop - c.clientHeight / 2;
@@ -2295,7 +2319,7 @@ function devoiler(b, faire) {
 A.clairSombre = (d, b) => devoiler(b, () => { S.th = html.dataset.theme === 'dark' ? 'light' : 'dark'; stock.ecrire(CLE_THEME, S.th); appliquer(); if (S.pf) { sauver(); rendre(); } });
 
 /* Le chiffre sur l'icône, quand l'application est installée */
-function pastille() { try { if (navigator.setAppBadge && !enDemo) { const n = nbDe('hw') + nbDe('td') + nbDe('cp') + nbDe('dec'); n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } } catch (e) { } }
+function pastille() { try { if (navigator.setAppBadge && !enDemo) { const n = nbDe('hw') + nbDe('td') + nbDe('cp') + nbDe('dec') + nbDe('gardien'); n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } } catch (e) { } }
 
 /* ---------- 5.4 Feuilles (panneaux qui montent du bas) ---------- */
 function feuille(o) {
@@ -2798,7 +2822,7 @@ VUES.home = {
     /* sur téléphone, les deux colonnes n'en font qu'une : le rang décide de l'ordre */
     if (pro) { met(G, 'taches', () => carteTaches(5), 1); met(G, 'camp', carteCampus, 2); if (actif('sh')) met(G, 'equipe', carteEquipe, 2); met(G, 'projets', carteProjets, 4); met(D, 'sem', carteSemaine, 5); met(D, 'echeances', carteEcheances, 3); met(D, 'hab', carteHabitudes, 6); }
     else { met(G, 'taches', carteTaches, 1); met(G, 'camp', carteCampus, 2); met(G, 'etude', carteEtude, 3); met(G, 'hab', carteHabitudes, 6); met(D, 'exam', carteExamen, 2); met(D, 'fiches', carteFiches, 4); met(D, 'sem', carteSemaine, 5); met(D, 'niveau', carteNiveau, 7); }
-    return tete + carteAdresse() + carteSecours() + carteReprise() + cartePas() + carteNeuf() + carteRelier() + carteIphone() + (pro ? `<div class="tdb">${actif('tm') && montre('pointe') ? cartePointe() : ''}${montre('chiffres') ? panneauPro() : ''}</div>` : '') + `<div class="cols acc"><div>${G.join('')}</div><div>${D.join('')}</div></div><p class="centre"><button class="lien" data-a="accueilRegler">${t('Choisir ce qui s’affiche ici', 'Choose what shows here')}</button></p>`;
+    return tete + rangOutils() + carteAdresse() + carteSecours() + carteReprise() + cartePas() + carteNeuf() + carteRelier() + carteIphone() + (pro ? `<div class="tdb">${actif('tm') && montre('pointe') ? cartePointe() : ''}${montre('chiffres') ? panneauPro() : ''}</div>` : '') + `<div class="cols acc"><div>${G.join('')}</div><div>${D.join('')}</div></div><p class="centre"><button class="lien" data-a="accueilRegler">${t('Choisir ce qui s’affiche ici', 'Choose what shows here')}</button></p>`;
   }
 };
 A.accueilRegler = () => feuille({ t: t('Ton accueil', 'Your home'), h: Object.keys(CARTES[S.pf]).map(k => `<label class="sw"><span>${tr(CARTES[S.pf][k])}</span><input type="checkbox" role="switch" data-c="carteOn" data-k="${k}" ${montre(k) ? 'checked' : ''}></label>`).join(''), ferme: rendre });
@@ -3430,7 +3454,7 @@ C.tk = (d, e) => { S.tk = borne(nombre(e.value, 0), 0, 100); validerDoux(); };
    10. PLUS, STATISTIQUES, RÉGLAGES, SAUVEGARDE
    ===================================================================== */
 
-/* ---------- 10.1 La page « Plus » ---------- */
+/* ---------- 10.1 La page « Mes outils » ---------- */
 function resumeModule(k) {
   const td = auj(), ym = td.slice(0, 7), n = (l, a, b) => l.length ? pluriel(l.length, a, b) : '';
   switch (k) {
@@ -3451,16 +3475,16 @@ function resumeModule(k) {
     case 'cg': { const b = nbDe('cg'); return b ? b + t(' à approuver', ' to approve') : ''; }
     case 'mn': return n(S.mn, t('compte rendu', 'meeting'), t('comptes rendus', 'meetings'));
     case 'km': { const s = somme(S.km.filter(x => x.d.startsWith(ym)), x => x.k); return s ? nf(s, 0) + t(' km ce mois-ci', ' km this month') : ''; }
+    case 'gardien': return rzResume();
     default: return '';
   }
 }
 const actionLigne = (a, i, n, x, s) => `<div class="li" style="min-height:54px"><button class="li-c" style="display:flex;align-items:center;gap:14px" data-a="${a}"${x || ''}>${ic(i)}<span><span class="li-t">${n}</span>${s ? `<span class="li-m"><span>${s}</span></span>` : ''}</span></button></div>`;
 VUES.plus = {
   h() {
-    const g = groupes(), l = g[g.length - 1].v, caches = Object.keys(MODULES).filter(k => !actif(k));
+    const g = groupes(), l = g[g.length - 1].v, caches = Object.keys(MODULES).filter(k => !actif(k) && pageCherchable(k));
     return `<div class="carte gm">${l.map(k => { const r = resumeModule(k); return `<button data-a="aller" data-v="${k}">${ic(MODULES[k].ic)}<span><b>${tr(MODULES[k].n)}</b>${r ? '' : `<small>${tr(MODULES[k].q || ['', ''])}</small>`}</span>${r ? `<em>${r}</em>` : ''}</button>`; }).join('')}</div>
-    <button class="info" style="width:100%" data-a="modulesRegler">${ic('grille')}<div><b>${t('Choisir mes pages', 'Choose my pages')}</b><br>${caches.length ? t('Tu peux en ajouter ' + caches.length + ' : ', 'You can add ' + caches.length + ': ') + caches.slice(0, 4).map(k => tr(MODULES[k].n).toLowerCase()).join(', ') + (caches.length > 4 ? '…' : '') : t('Cache celles qui ne te servent pas.', 'Hide the ones you do not use.')}</div>${ic('d')}</button>
-    <div class="carte">${actionLigne('aide', 'aide', t('Aide et visite guidée', 'Help and guided tour'))}${actionLigne('aller', 'reglages', t('Réglages', 'Settings'), ' data-v="set"')}${actionLigne('sauvegarde', 'telecharger', t('Sauvegarder mes données', 'Back up my data'))}${enDemo ? '' : actionLigne('demoChoix', 'oeil', t('Voir avec des données d’exemple', 'See it with sample data'))}${actionLigne('partagerApp', 'partage', t('Partager Jwangenda', 'Share Jwangenda'))}${actionLigne('retour', 'bulle', t('Donner mon avis', 'Send feedback'))}</div>`;
+    <button class="info" style="width:100%" data-a="modulesRegler">${ic('grille')}<div><b>${t('Choisir mes pages', 'Choose my pages')}</b><br>${caches.length ? t('Tu peux en ajouter ' + caches.length + ' : ', 'You can add ' + caches.length + ': ') + caches.slice(0, 4).map(k => tr(MODULES[k].n).toLowerCase()).join(', ') + (caches.length > 4 ? '…' : '') : t('Cache celles qui ne te servent pas.', 'Hide the ones you do not use.')}</div>${ic('d')}</button>`;
   }
 };
 
@@ -3507,8 +3531,8 @@ VUES.set = {
       + bl(t('Affichage', 'Display'), ch(t('Langue', 'Language'), seg('regL', [['fr', 'Français'], ['en', 'English']], S.l)) + ch(t('Thème', 'Theme'), seg('regTh', [['', t('Auto', 'Auto')], ['light', t('Clair', 'Light')], ['dark', t('Sombre', 'Dark')]], S.th)) + reglageFond() + ch(t('Taille du texte', 'Text size'), seg('regFs', [['100', t('Normale', 'Normal')], ['115', t('Grande', 'Large')], ['130', t('Très grande', 'Largest')]], String(S.fs))) + ch(t('La semaine commence le', 'Week starts on'), seg('regW0', [['0', t('Lundi', 'Monday')], ['1', t('Dimanche', 'Sunday')]], S.w0)) + sw(t('Animations et vibrations', 'Animations and vibration'), 'an', S.an !== '0'));
     const D = bl(t('Rappels', 'Reminders'), `${reglagePush() || `<p class="gris" style="margin-bottom:12px">${t('Jwangenda te prévient tant que l’application est ouverte. Quand elle est fermée, c’est le calendrier de ton téléphone qui peut le faire : envoie-lui ton agenda.', 'Jwangenda reminds you while the app is open. When it’s closed, your phone’s calendar can do it: send it your planner.')}</p>`}${reglageCloche()}${reglageAvance()}${reglageEssai()}${nt === 'granted' ? pushActif() ? '' : `<p class="vert fort" style="display:flex;gap:8px;align-items:center;margin-bottom:10px">${ic('ok')}${t('Notifications permises', 'Notifications allowed')}</p>` : nt === 'denied' ? `<p class="petit gris" style="margin-bottom:10px">${t('Les notifications sont bloquées. Tu peux les permettre pour ce site, dans les réglages du navigateur.', 'Notifications are blocked. You can allow them for this site in your browser settings.')}</p>` : nt === 'non' ? '' : `<button class="btn s l" data-a="notifOk" style="margin-bottom:8px">${ic('cloche')}${t('Permettre les notifications', 'Allow notifications')}</button>`}<button class="btn s l" data-a="icsMenu">${ic('calplus')}${t('Envoyer vers mon calendrier', 'Send to my calendar')}</button>`)
       + reglageCompte() + reglageAppareils() + bl(t('Tes données', 'Your data'), `<p class="gris" style="margin-bottom:6px">${(lienAppareils() ? t('Elles sont sur tes appareils reliés (', 'They live on your linked devices (') : t('Elles sont sur cet appareil seulement (', 'They live on this device only (')) + poids() + t('). Fais une sauvegarde de temps en temps, et avant de changer de téléphone.', '). Back them up now and then, and before you change phones.')}</p>${iphoneARisque() ? `<p class="fort" style="margin-bottom:6px">${t('Dans Safari, elles peuvent s’effacer si tu passes 7 jours sans ouvrir le site.', 'In Safari, they can be erased if you go 7 days without opening the site.')} <button class="lien" data-a="installer">${t('Les protéger', 'Protect them')}</button></p>` : ''}<p class="petit" style="margin-bottom:6px">${S.lx ? t('Dernière sauvegarde : ', 'Last backup: ') + dComplet(iso(new Date(S.lx))) : `<span class="rouge fort">${t('Aucune sauvegarde pour le moment', 'No backup yet')}</span>`}</p>${act('sauvegarde', 'telecharger', t('Sauvegarder dans un fichier', 'Back up to a file'))}${act('restaurer', 'envoyer', t('Restaurer une sauvegarde', 'Restore a backup'))}${cop.length || stock.lire(CLE_V1) ? act('copies', 'refaire', t('Revenir à une copie automatique', 'Go back to an automatic copy'), '', cop.length ? pluriel(cop.length, t('copie', 'copy'), t('copies', 'copies')) : '') : ''}${act('toutEffacer', 'poubelle', `<span class="rouge">${t('Tout effacer', 'Erase everything')}</span>`)}`)
-      + bl(t('Application', 'App'), `${estInstallee() ? '' : act('installer', 'mobile', t('Installer sur mon téléphone', 'Install on my phone'), '', t('Plein écran, et ça marche sans internet', 'Full screen, and it works offline'))}${act('modulesRegler', 'grille', t('Choisir mes pages', 'Choose my pages'))}${pro ? act('bzReg', 'recu', t('Mes infos de facturation', 'My billing details')) : act('session', 'ecole', t('Dates de la session', 'Term dates'), '', S.se.a && S.se.b ? dSimple(S.se.a) + t(' au ', ' to ') + dSimple(S.se.b) : '')}${act('nouveautes', 'etoile', t('Quoi de neuf', 'What’s new'), '', 'Version ' + VERSION)}${act('aide', 'aide', t('Aide et visite guidée', 'Help and guided tour'))}${act('partagerApp', 'partage', t('Partager Jwangenda', 'Share Jwangenda'))}${act('retour', 'bulle', t('Donner mon avis', 'Send feedback'))}${act('texte', 'bouclier', t('Confidentialité', 'Privacy'), ' data-x="vie"')}`);
-    return `<div class="cols"><div>${G}</div><div>${D}</div></div>`;
+      + bl(t('Application', 'App'), `${estInstallee() ? '' : act('installer', 'mobile', t('Installer sur mon téléphone', 'Install on my phone'), '', t('Plein écran, et ça marche sans internet', 'Full screen, and it works offline'))}${pro ? act('bzReg', 'recu', t('Mes infos de facturation', 'My billing details')) : act('session', 'ecole', t('Dates de la session', 'Term dates'), '', S.se.a && S.se.b ? dSimple(S.se.a) + t(' au ', ' to ') + dSimple(S.se.b) : '')}${act('nouveautes', 'etoile', t('Quoi de neuf', 'What’s new'), '', 'Version ' + EDITION)}${act('texte', 'bouclier', t('Confidentialité', 'Privacy'), ' data-x="vie"')}`);
+    return rangActions() + `<div class="cols"><div>${G}</div><div>${D}</div></div>`;
   }
 };
 C.regTxt = (d, e) => { S[d.k] = e.value.trim().slice(0, 30); validerDoux(); };
@@ -3906,9 +3930,9 @@ const lignesMissions = l => l.map(m => `<div class="li${m[4] ? ' ok' : ''}"><but
 function cartePas() {
   if (!S.pp.d || S.pp.x || enDemo) return ''; const l = missions(), n = l.filter(m => m[4]).length, neuf = n > S.pp.n ? S.pp.n : 99;
   if (n !== S.pp.n) { S.pp.n = n; sauver(); }
-  return `<div class="carte pas"><div class="ct"><h2>${n === l.length ? t('Tu connais tout', 'You’re all set') : t('Premiers pas', 'First steps')}</h2><span class="n">${n}/${l.length}</span><button class="ib" data-a="pasCacher" aria-label="${t('Cacher les premiers pas', 'Hide first steps')}">${ic('x')}</button></div><div class="etoiles" role="img" aria-label="${n}${t(' étoiles sur ', ' stars out of ')}${l.length}">${l.map((_, k) => `<span class="${k < n ? 'on' : ''}${k >= neuf && k < n ? ' gagne' : ''}">${etoile('')}</span>`).join('')}</div>${n === l.length ? `<p style="margin:10px 0 12px">${t('Toutes les étoiles sont allumées. L’aide reste dans « Plus ».', 'Every star is lit. Help stays under “More”.')}</p><button class="btn s p" data-a="pasCacher">${t('Cacher cette carte', 'Hide this card')}</button>` : lignesMissions(l.filter(m => !m[4]).slice(0, 3))}</div>`;
+  return `<div class="carte pas"><div class="ct"><h2>${n === l.length ? t('Tu connais tout', 'You’re all set') : t('Premiers pas', 'First steps')}</h2><span class="n">${n}/${l.length}</span><button class="ib" data-a="pasCacher" aria-label="${t('Cacher les premiers pas', 'Hide first steps')}">${ic('x')}</button></div><div class="etoiles" role="img" aria-label="${n}${t(' étoiles sur ', ' stars out of ')}${l.length}">${l.map((_, k) => `<span class="${k < n ? 'on' : ''}${k >= neuf && k < n ? ' gagne' : ''}">${etoile('')}</span>`).join('')}</div>${n === l.length ? `<p style="margin:10px 0 12px">${t('Toutes les étoiles sont allumées. L’aide reste dans les réglages, en haut à droite.', 'Every star is lit. Help stays in Settings, at the top right.')}</p><button class="btn s p" data-a="pasCacher">${t('Cacher cette carte', 'Hide this card')}</button>` : lignesMissions(l.filter(m => !m[4]).slice(0, 3))}</div>`;
 }
-A.pasCacher = () => { S.pp.x = 1; valider(); avis(t('Tu les retrouveras dans « Plus », puis « Aide »', 'You will find them under “More”, then “Help”'), '', { l: t('Annuler', 'Undo'), f: () => { S.pp.x = 0; valider(); } }); };
+A.pasCacher = () => { S.pp.x = 1; valider(); avis(t('Tu les retrouveras dans les réglages, puis « Aide »', 'You will find them in Settings, then “Help”'), '', { l: t('Annuler', 'Undo'), f: () => { S.pp.x = 0; valider(); } }); };
 
 /* ---------- 11.6 La visite : on ajoute une vraie tâche, on la coche, on ouvre l'agenda ---------- */
 A.visite = () => { if (feuilleOuverte) fermer(() => setTimeout(visite, 60)); else visite(); };
@@ -3921,6 +3945,7 @@ function visite() {
     { c: '#dit', haut: 1, t: t('Écris comme tu parles', 'Type the way you talk'), x: t('Regarde : « aujourd’hui » devient une date. Ça marche aussi avec une heure ou un montant.', 'Watch: “today” turns into a date. It works with a time or an amount too.'), joue: async e => { await attends(estCalme() ? 200 : 650); await taper(e, phrase); await attends(estCalme() ? 500 : 1100); } },
     { c: '#voile [data-a=ditOk]', t: t('C’est compris', 'Got it'), x: t('La tâche est prête, avec sa date. Ajoute-la.', 'The task is ready, with its date. Add it.'), g: 1, apres: 420 },
     { c: () => { const x = essai(), e = x && $(`#vue .coche input[data-id="${x.id}"]`); return e ? e.closest('.li') : null; }, p: '.coche', t: t('La voilà', 'There it is'), x: t('Elle s’est rangée dans ta journée. Quand c’est fait, tu la coches. Essaie !', 'It went straight into your day. Once it’s done, you check it off. Try it!'), g: t('Coche-la', 'Check it off'), apres: 1300 },
+    ...visiteOutils(large),
     { c: '#vue .hero .h-r', t: t('L’étoile, c’est maintenant', 'The star is now'), x: t('Elle avance avec l’heure, et le haut de la page prend la couleur de ce que tu fais. Touche ta journée.', 'It moves with the time, and the top of the page takes the colour of what you’re doing. Tap your day.'), g: t('Touche-la', 'Tap it'), apres: 320 },
     { c: '#vue .gh-c', h: 210, m: 0, t: t('Ton calendrier', 'Your calendar'), x: t('Touche un trou pour y mettre quelque chose. ', 'Tap an empty spot to put something there. ') + (large ? t('Change de jour avec les flèches, en haut.', 'Use the arrows at the top to change the day.') : t('Glisse de côté pour changer de jour.', 'Swipe sideways to change day.')) },
     ...visiteGroupes(large),
@@ -4021,12 +4046,12 @@ const TEXTES = {
     ['', 'Jwangenda a été conçu et développé par Junior Wandji, étudiant en génie informatique à l’Université Laval, à Québec.'],
     ['', 'L’application s’installe, marche sans internet et parle français et anglais. Sans compte, ton agenda reste sur ton appareil. Tes groupes et le réseau entre campus passent par un petit serveur. Aucun traceur.'],
     ['Tu veux un site pour ton commerce ?', 'Je peux t’en faire un, en français et en anglais. Écris-moi sur ' + lienContact() + '.'],
-    ['', '© Junior Wandji, Québec, Canada. Version ' + VERSION + '.']
+    ['', '© Junior Wandji, Québec, Canada. Version ' + EDITION + '.']
   ], [
     ['', 'Jwangenda was designed and built by Junior Wandji, a computer engineering student at Université Laval in Quebec City.'],
     ['', 'The app installs, works offline and speaks French and English. Without an account, your planner stays on your device. Your groups and the campus network go through a small server. No trackers.'],
     ['Want a website for your business?', 'I can build one for you, in French and English. Write to me on ' + lienContact() + '.'],
-    ['', '© Junior Wandji, Quebec, Canada. Version ' + VERSION + '.']
+    ['', '© Junior Wandji, Quebec, Canada. Version ' + EDITION + '.']
   ])]
 };
 A.texte = d => { const x = TEXTES[d.x](); feuille({ t: x[0], h: x[1].map(p => `${p[0] ? `<h3 style="font-size:1.08rem;margin:16px 0 4px">${p[0]}</h3>` : ''}<p style="margin-bottom:8px;max-width:64ch">${p[1]}</p>`).join('') }); };
@@ -4910,8 +4935,8 @@ A.gpColler = () => dansExemple() || feuille({ t: t('Rejoindre avec un lien', 'Jo
 F.gpColler = () => { const v = $('#gl-l').value.trim(), i = v.indexOf('#groupe='); if (i < 0 || !lireCode(v)) { gpErreur(t('Ce n’est pas un lien de groupe. Il contient « #groupe= ».', 'That’s not a group link. It contains “#groupe=”.')); return; } fermer(() => suivreLien(v.slice(i))); };
 /* Sur l'accueil : seulement s'il se passe quelque chose */
 function carteCampus() {
-  if (!campusPret() || !actif('cp')) return ''; const l = parRecent(S.gp).filter(g => !g.mu && _salons[g.c] && _salons[g.c].nb), e = seances(), n = nbReseau(); if (!l.length && !e.length && !n) return '';
-  return `<div class="carte"><div class="ct"><h2>${S.pf === 'pro' ? t('Mes groupes', 'My groups') : t('Campus', 'Campus')}</h2><button class="lien" data-a="aller" data-v="cp">${t('Voir', 'View')}</button></div>${e.slice(0, 2).map(x => ligneSeance(x, 1)).join('')}${l.slice(0, 3).map(ligneGroupe).join('')}${n ? `<button class="info y" style="width:100%;margin:10px 0 0" data-a="aller" data-v="dec">${ic('equipe')}<div>${pluriel(n, t('demande à regarder', 'request to look at'), t('demandes à regarder', 'requests to look at'))}</div>${ic('d')}</button>` : ''}</div>`;
+  const cp = campusPret() && actif('cp'), k = nbDe('gardien'); if (!cp && !k) return ''; const l = cp ? parRecent(S.gp).filter(g => !g.mu && _salons[g.c] && _salons[g.c].nb) : [], e = cp ? seances() : [], n = nbReseau(); if (!l.length && !e.length && !n && !k) return '';
+  return `<div class="carte"><div class="ct"><h2>${S.pf === 'pro' ? t('Mes groupes', 'My groups') : t('Campus', 'Campus')}</h2><button class="lien" data-a="aller" data-v="${cp ? 'cp' : 'gardien'}">${t('Voir', 'View')}</button></div>${e.slice(0, 2).map(x => ligneSeance(x, 1)).join('')}${l.slice(0, 3).map(ligneGroupe).join('')}${n ? `<button class="info y" style="width:100%;margin:10px 0 0" data-a="aller" data-v="dec">${ic('equipe')}<div>${pluriel(n, t('demande à regarder', 'request to look at'), t('demandes à regarder', 'requests to look at'))}</div>${ic('d')}</button>` : ''}${k ? `<button class="info y" style="width:100%;margin:10px 0 0" data-a="aller" data-v="gardien">${ic('bouclier')}<div>${rzResume()}</div>${ic('d')}</button>` : ''}</div>`;
 }
 
 /* ---------- La page d'un groupe ----------
@@ -6141,10 +6166,11 @@ const ECOLES = [
    Tant que le gardien n'a pas ouvert le réseau, ces pages n'existent que pour lui.
    ===================================================================== */
 const CLE_RESEAU = 'jw-reseau'; let _rzCle = null, _rzN = null;
-/* Ce que l'appareil retient : o ouvert, ch gardien, pk la clé du gardien, libre la place, t vu quand, dm les demandes reçues (ouvertes), fi l'état de mes fiches, mq ce que j'ai signalé, cl la sonnerie posée */
-const rzNote = () => { const x = enDemo ? 'd' : 'v' + (stock.lire(CLE_RESEAU) || ''); if (_rzN && x === _rzCle) return _rzN; let o = null; try { o = enDemo ? null : JSON.parse(x.slice(1) || 'null'); } catch (e) { } o = _objet(o); _rzCle = x; _rzN = { o: +o.o ? 1 : 0, ch: +o.ch ? 1 : 0, libre: +o.libre ? 1 : 0, pk: _s(90)(o.pk), t: +o.t || 0, dm: _objet(o.dm), fi: _objet(o.fi), mq: _objet(o.mq), cl: _s(1200)(o.cl) }; if (enDemo) rzExemple(_rzN); return _rzN; };
+/* Ce que l'appareil retient : o ouvert, ch gardien, pk la clé du gardien, libre la place, t vu quand, dm les demandes reçues (ouvertes), fi l'état de mes fiches, mq ce que j'ai signalé, cl la sonnerie posée, sg les signalements qui attendent, sv quand on les a comptés */
+const rzNote = () => { const x = enDemo ? 'd' : 'v' + (stock.lire(CLE_RESEAU) || ''); if (_rzN && x === _rzCle) return _rzN; let o = null; try { o = enDemo ? null : JSON.parse(x.slice(1) || 'null'); } catch (e) { } o = _objet(o); _rzCle = x; _rzN = { o: +o.o ? 1 : 0, ch: +o.ch ? 1 : 0, libre: +o.libre ? 1 : 0, pk: _s(90)(o.pk), t: +o.t || 0, dm: _objet(o.dm), fi: _objet(o.fi), mq: _objet(o.mq), cl: _s(1200)(o.cl), sg: Math.max(0, Math.round(+o.sg) || 0), sv: +o.sv || 0 }; if (enDemo) rzExemple(_rzN); return _rzN; };
 const rzGarder = () => { if (enDemo) return; const x = _j(_rzN); _rzCle = 'v' + x; stock.ecrire(CLE_RESEAU, x); };
-const rzChef = () => !enDemo && !!(S && S.rz && S.rz.gk) && !!rzNote().ch;
+/* Cet agenda porte la clé du réseau : sa page reste dans le menu, réseau ouvert ou fermé, sur tous les appareils de la même personne */
+const rzTient = () => !enDemo && !!(S && S.rz && S.rz.gk), rzChef = () => rzTient() && !!rzNote().ch;
 /* L'exemple montre ces pages, sauf si l'on sait déjà que le réseau est fermé : il ne promet pas ce qui n'existe pas encore */
 const reseauOuvert = () => enDemo ? (x => !(+x.t && !+x.o))(_objet(stock.json(CLE_RESEAU))) : campusPret() && (!!rzNote().o || rzChef());
 
@@ -6198,7 +6224,7 @@ const rzMesFiches = () => enDemo ? rzExempleMiennes() : S.rf.filter(x => x.g ===
 const rzRecuesDe = f => rzNote().dm[f] || [], nbReseau = () => reseauOuvert() && S && S.rf ? somme(rzMesFiches(), x => rzRecuesDe(x.f).length) : 0;
 
 /* ---------- Le tour : est-ce ouvert, où en sont mes demandes, qui frappe à la porte ---------- */
-async function rzEtat() { const r = await auReseau('etat'); if (r.s !== 200) return 0; const n = rzNote(), av = _j([n.o, n.ch, n.libre]); n.o = r.ouvert ? 1 : 0; n.ch = r.chef ? 1 : 0; n.libre = r.libre ? 1 : 0; n.pk = /^[\w-]{87}$/.test(r.pk || '') ? r.pk : ''; n.t = Date.now(); rzGarder(); return _j([n.o, n.ch, n.libre]) !== av ? 1 : 0; }
+async function rzEtat() { const r = await auReseau('etat'); if (r.s !== 200) return 0; const n = rzNote(), av = _j([n.o, n.ch, n.libre]); n.o = r.ouvert ? 1 : 0; n.ch = r.chef ? 1 : 0; if (!n.ch) n.sg = 0; n.libre = r.libre ? 1 : 0; n.pk = /^[\w-]{87}$/.test(r.pk || '') ? r.pk : ''; n.t = Date.now(); rzGarder(); return _j([n.o, n.ch, n.libre]) !== av ? 1 : 0; }
 async function rzSuivre() {
   const l = S.rd.filter(x => !x.st).slice(0, 40); if (!l.length) return 0; const r = await auReseau('suivre', { l: l.map(x => [x.i, x.j]) }); if (r.s !== 200) return 0; let bouge = 0;
   for (const z of Array.isArray(r.l) ? r.l : []) { const d = l.find(x => x.i === z.i); if (!d || !z.e) continue; if (z.e === 1) { if (await rzEntrer(d, z.r)) bouge = 1; } else if (z.e === 2) { d.st = 2; bouge = 1; } else if (Date.now() - d.d > 3e5) { d.st = 3; bouge = 1; } }
@@ -6213,6 +6239,8 @@ async function rzRecues() {
   }
   n.dm = dm; n.fi = fi; if (_j([dm, fi]) === av) return 0; rzGarder(); return 1;
 }
+/* Qui tient le réseau voit qu'un signalement attend sans ouvrir sa page : on les compte, au plus une fois par quart d'heure quand elle est fermée */
+async function rzVeille(force) { const n = rzNote(), av = n.sg; if (!rzChef() || !force && vue !== 'gardien' && Date.now() - n.sv < 9e5) return 0; await rzBureau(1); return rzNote().sg !== av ? 1 : 0; }
 /* Les réponses et les demandes font sonner le téléphone, si les notifications du campus sont allumées */
 async function rzCloche() {
   if (!('serviceWorker' in navigator)) return; const n = rzNote(), veut = stock.lire('jw-cloche') === '1' && (rzMesFiches().length > 0 || S.rd.some(x => !x.st) || rzChef()), plus_ = rzChef() ? ' gardien' : ''; if (!veut) { if (!n.cl || stock.lire('jw-cloche') === '1') return; const a = n.cl.split(' ')[0]; n.cl = ''; rzGarder(); await auReseau('cloche', { adresse: a, non: 1 }); return; }
@@ -6222,7 +6250,7 @@ let _rzTour = null, _rzDer = 0; const RZ_PAGES = ['dec', 'srv', 'gardien'];
 function reseauTour(force) {
   if (!campusPret() || !S || !S.pf || !S.rz) return Promise.resolve(0); if (enDemo) { rzExempleTour(); return Promise.resolve(0); } if (_rzTour) return _rzTour; const attend = S.rd.some(x => !x.st) || rzMesFiches().length > 0;
   if (!force && (document.hidden || Date.now() - _rzDer < (attend && RZ_PAGES.includes(vue) ? 44000 : 179000))) return Promise.resolve(0); _rzDer = Date.now();
-  return _rzTour = (async () => { let b = 0; const n = rzNote(); if (force || Date.now() - n.t > (n.o ? 432e5 : 36e5)) b |= await rzEtat(); if (!reseauOuvert()) return b; b |= await rzSuivre(); b |= await rzRecues(); await rzCloche().catch(() => { }); return b; })()
+  return _rzTour = (async () => { let b = 0; const n = rzNote(); if (force || rzTient() && !n.ch && Date.now() - n.t > 6e4 || Date.now() - n.t > (n.o ? 432e5 : 36e5)) b |= await rzEtat(); if (!reseauOuvert()) return b; b |= await rzSuivre(); b |= await rzRecues(); b |= await rzVeille(force); await rzCloche().catch(() => { }); return b; })()
     .catch(() => 0).then(b => { if (b) rzMontrerTout(); return b; }).finally(() => { _rzTour = null; });
 }
 /* Redessine ce qui montre des demandes, seulement si ça ne dérange pas */
@@ -6485,11 +6513,13 @@ F.rzSignaler = () => gpFaire(async () => {
 
 /* ---------- La page du gardien ----------
    Une seule personne tient le réseau : elle l'ouvre, le ferme, et tranche les signalements. Sa clé reste dans son agenda */
-const rzG = { b: null, s: -1, q: 0 };
-async function rzBureau() {
-  const n = ++rzG.q; if (enDemo) { rzG.s = 200; return; } const e = await rzEssai(async () => { await rzEtat(); return { s: 200 }; }); let b = null, s = e.s; if (s === 200 && rzChef()) { b = await rzEssai(() => auReseau('bureau')); s = b.s; if (s !== 200) b = null; }
+const rzG = { b: null, s: -1, q: 0 }, rzAttend = b => b.F.filter(x => b.S.some(z => z.k === 'f' && z.f === x.i)).length + b.S.filter(z => z.k === 'm' || !b.F.some(x => x.i === z.f)).length; // ce qui attend une décision : une fiche déjà cachée par le gardien reste dans la liste, sans compter
+/* En deux mots, pour les menus */
+const rzResume = () => { const k = nbDe('gardien'); return k ? pluriel(k, t('signalement à regarder', 'report to look at'), t('signalements à regarder', 'reports to look at')) : rzNote().o ? t('Le réseau est ouvert', 'The network is open') : t('Le réseau est fermé', 'The network is closed'); };
+async function rzBureau(connu) {
+  const n = ++rzG.q; if (enDemo) { rzG.s = 200; return; } const e = connu ? { s: 200 } : await rzEssai(async () => { await rzEtat(); return { s: 200 }; }); let b = null, s = e.s; if (s === 200 && rzChef()) { b = await rzEssai(() => auReseau('bureau')); s = b.s; if (s !== 200) b = null; }
   if (b) { b.F = (Array.isArray(b.fiches) ? b.fiches : []).map(f => { const x = rzLire(f); return x && Object.assign({}, x, { e: +f.e || 0, v: +f.v || 0 }); }).filter(Boolean); b.S = []; for (const z of Array.isArray(b.signaux) ? b.signaux : []) { let o = null; if (z.x) try { o = await rzOuvrir(S.rz.gp, 'signal', z.x); } catch (er) { } b.S.push({ i: +z.i, k: z.k, f: z.f, m: RZ_MOTIFS[z.m] ? z.m : 'autre', c: +z.c || 0, o: _dico(o) ? o : null, non: z.x && !o ? 1 : 0 }); } }
-  if (n !== rzG.q) return; rzG.s = s; if (b) rzG.b = b; else if (s === 200) rzG.b = null; if (vue === 'gardien' && auCalme()) rendre();
+  if (n !== rzG.q) return; rzG.s = s; if (b) rzG.b = b; else if (s === 200) rzG.b = null; if (b) { const m = rzNote(), av = m.sg; m.sg = rzAttend(b); m.sv = Date.now(); rzGarder(); if (av !== m.sg && !(vue === 'gardien' && auCalme())) badges(); } if (vue === 'gardien' && auCalme()) rendre();
 }
 const rzMotif = z => `<span class="tag ${z.m === 'danger' ? 'r' : 'y'}">${tr(RZ_MOTIFS[z.m])}</span>`, rzTr = (f, v, l, c) => `<button class="btn ${c || 's'} p" data-a="rzTrancher" data-f="${f}" data-v="${v}">${l}</button>`;
 function rzJuge(x, l) {
@@ -6517,7 +6547,7 @@ A.rzBureau = () => { rzG.s = -1; rendre(); rzBureau(); };
 A.rzPrendre = async (d, b) => {
   if (dansExemple() || !await demander(t('Prendre la place de gardien ?', 'Take the keeper’s spot?'), rzResponsable(), [{ l: t('Prendre la place', 'Take the spot'), v: 1, c: ' ' }, { l: t('Pas maintenant', 'Not now'), v: 0 }])) return; if (b) b.disabled = true;
   const p = await rzPaire(), cle = petitCode(36), r = await rzEssai(() => auReseau('gardien', { cle, pk: p.pk })); if (r.s !== 200) { if (b) b.disabled = false; avis(r.s === 409 ? t('La place vient d’être prise.', 'The spot was just taken.') : rzMot(r.s), 'r'); if (r.s === 409) A.rzBureau(); return; }
-  S.rz.gk = cle; S.rz.gp = p.k; sauver(); await rzBureau(); rzCloche().catch(() => { }); eclat(null, 16); avis(t('La place est à toi. Le réseau reste fermé tant que tu ne l’ouvres pas.', 'The spot is yours. The network stays closed until you open it.'), '', { l: t('D’accord', 'OK'), f: () => { } });
+  S.rz.gk = cle; S.rz.gp = p.k; sauver(); await rzBureau(); rzCloche().catch(() => { }); eclat(null, 16); avis(groupeDe('gardien').id === 'plus' ? t('La place est à toi. Cette page reste dans tes outils, sur l’accueil.', 'The spot is yours. This page stays in your tools, on the home page.') : t('La place est à toi. Cette page reste dans « Campus », onglet « Gardien ».', 'The spot is yours. This page stays under “Campus”, in the “Keeper” tab.'), '', { l: t('D’accord', 'OK'), f: () => { } });
 };
 C.rzOuvrir = async (d, e) => {
   const v = e.checked; if (dansExemple()) { e.checked = !v; return; } if (!await demander(v ? t('Ouvrir le réseau à tout le monde ?', 'Open the network to everyone?') : t('Fermer le réseau ?', 'Close the network?'), v ? rzResponsable() : t('Découvrir et Services disparaissent chez tout le monde. Rien n’est effacé : tout revient si tu rouvres.', 'Discover and Services disappear for everyone. Nothing is erased: it all comes back if you reopen.'), [{ l: v ? t('Ouvrir', 'Open') : t('Fermer', 'Close'), v: 1, c: v ? ' ' : 'r' }, { l: t('Annuler', 'Cancel'), v: 0 }])) { e.checked = !v; return; }
@@ -7133,7 +7163,7 @@ GUIDES.gardien = {
   e: [['Chaque signalement arrive ici. Lis-le, puis laisse la fiche en ligne, cache-la, retire-la, ou bannis la personne.', 'Every report lands here. Read it, then keep the post online, hide it, remove it, or ban the person.'],
     ['Cet interrupteur montre ou cache Découvrir et Services chez tout le monde.', 'This switch shows or hides Discover and Services for everyone.'],
     ['Ces barres montrent la place prise par les documents et les messages du jour. Quand l’une est pleine, les envois s’arrêtent.', 'These bars show the space taken by documents and today’s messages. When one is full, sending stops.']],
-  a: ['Ta clé de gardien vit dans ton agenda. Fais une sauvegarde dans les réglages, et garde-la en lieu sûr.', 'Your keeper’s key lives in your planner. Make a backup in Settings, and keep it somewhere safe.']
+  a: ['Pour la retrouver : les réglages, puis « Gardien ». Sa clé vit dans ton agenda : fais une sauvegarde, et garde-la en lieu sûr.', 'To find it again: Settings, then “Keeper”. Its key lives in your planner: make a backup, and keep it somewhere safe.']
 };
 GUIDES.set = {
   m: ['#vue .fo-g', '#vue [data-a=regRs] | #vue [data-a=regRc]', '#vue [data-a=compte] | #vue [data-a=relier]', '#vue [data-a=sauvegarde]'],
@@ -7182,10 +7212,11 @@ const MOTS_PAGES = {
   am: ['disponibilités rendez-vous semaine ami libre ensemble', 'availability meeting week friend free together'],
   cp: ['chat message vocal vocaux audio micro voix enregistrer appel appeler téléphone téléphoner visio vidéo caméra messagerie conversation classe équipe inviter invitation lien code fichier note cours sondage vote notification étudier ensemble', 'chat message voice audio mic microphone record call phone video camera messaging conversation class team invite invitation link code file notes poll vote notification study together'],
   dec: ['réseau campus université cégep collège association asso club sport adhésion rejoindre demander communauté Cameroun camerounais étudiants', 'network campus university college association club sport membership join ask community Cameroon Cameroonian students'],
+  gardien: ['réseau campus modérer modération surveiller signaler signalement signalements ouvrir fermer retirer bannir responsable', 'network campus moderate moderation moderator report reports open close remove ban admin'],
   srv: ['réseau campus annonce chambre appartement colocation livre manuel cours particulier trajet aéroport travail stage arrivée papiers entraide Cameroun camerounais', 'network campus post ad room apartment roommate book textbook tutor ride airport job internship arrival paperwork help Cameroon Cameroonian']
 };
 /* Une page fermée ou pas encore prête ne sort pas dans la recherche */
-const pageCherchable = k => k === 'cp' ? campusPret() : k === 'dec' || k === 'srv' ? reseauOuvert() : true;
+const pageCherchable = k => k === 'cp' ? campusPret() : k === 'dec' || k === 'srv' ? reseauOuvert() : k === 'gardien' ? actif(k) : true;
 /* On retrouve aussi un groupe par son nom */
 CHERCHE.gp = ['bulle', x => campusPret() ? [x.n, x.du ? t('discussion à deux', 'private chat') : t('groupe discussion', 'group chat')] : [''], x => x.du ? t('Discussion à deux', 'Private chat') : t('Groupe', 'Group')];
 
@@ -7204,7 +7235,7 @@ A.vAjouter = () => { if (vd.ok) return; vd.ok = true; vDiscussion(); const b = $
 /* =====================================================================
    12d quinquies. LE TUTO DES NOUVEAUTÉS : une chose à la fois.
    Il s'ouvre après une mise à jour. Chaque scène bouge toute seule, puis se touche.
-   On le passe quand on veut, et on le revoit dans « Plus », puis « Aide ».
+   On le passe quand on veut, et on le revoit dans les réglages, puis « Aide ».
    Les scènes sont des exemples : rien n'entre dans l'agenda, sauf « Garder ce fond ».
    ===================================================================== */
 const tu = { l: [], n: 0, v: 0, main: 0, k: '', t: 0 }; // les cartes, celle qu'on voit, le numéro de la scène en cours (une scène quittée s'arrête), main : on l'a touchée
@@ -7218,6 +7249,20 @@ const tuVocal = moi => { const s = `viewBox="0 0 ${TU_SON.length * 4} 32" preser
 
 /* k : son nom, gardé dans S.gv une fois vue ; si : peut-on déjà s'en servir ; h : la scène ; vie : ce qui s'y passe ; a : [bouton, icône, où il mène] */
 const TUTO = [
+  { k: 'barre', si: () => innerWidth < 1000, t: () => ['Tes outils sont sur l’accueil', 'Your tools are on the home page'], x: () => ['Quatre pages en bas, et le + au centre. L’aide et la sauvegarde sont dans les réglages, en haut à droite.', 'Four pages at the bottom, and the + in the middle. Help and backup are in Settings, at the top right.'],
+    h: () => { const l = pagesBas(groupes()), p = l.map((x, i) => `<i data-g="${x.id}" class="${i ? '' : 'la'}">${i ? '' : etoile('')}${ic(x.ic)}</i>`), m = Math.ceil(p.length / 2); return `<div class="tu-hp" aria-hidden="true"><b>${salut()}</b><span class="moi">${S.pn ? esc(S.pn.charAt(0).toUpperCase()) : ic('reglages')}</span></div><div class="tu-rg" aria-hidden="true">${[['argent', 'repas'], ['habitude', 'cours'], ['note', 'etude'], ['minuteur', 'exam'], ['cible', 'travail']].map(x => `<span class="rond" style="--k:var(--k-${x[1]})">${ic(x[0])}</span>`).join('')}</div><div class="tu-sq"></div><div class="tu-bb" aria-hidden="true">${p.slice(0, m).join('')}<b>${ic('plus')}</b>${p.slice(m).join('')}${l.some(x => x.id === 'plus') ? '' : `<em>${ic('grille')}</em>`}</div>${['aide', 'telecharger'].map(x => `<span class="tu-vo" aria-hidden="true">${ic(x)}</span>`).join('')}`; },
+    vie(z) {
+      /* D'abord la barre d'avant, telle que cette personne l'a connue (Campus est arrivé avec la 3.0). Puis « Plus » s'ouvre : chacun trouve sa place, et le + se met au milieu */
+      if (estCalme()) return; const an = groupes().map(x => x.id).filter(k => k !== 'campus' || S.gv['n-fond']); an.splice(Math.ceil(an.length / 2), 0, '+');
+      const R = $('.tu-bb', z).getBoundingClientRect(), Z = z.getBoundingClientRect(), m = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, ou = k => R.left + R.width * (an.indexOf(k) + .5) / an.length, de = [ou('plus'), R.top + R.height / 2], b = $('.tu-bb b', z), B = m(b), em = $('.tu-bb em', z);
+      const va = (e, im, o) => e.animate(im, Object.assign({ duration: 560, delay: 1750, fill: 'backwards', easing: 'cubic-bezier(.3,0,.2,1)' }, o));
+      va(b, [{ transform: `translate(${ou('+') - B[0]}px,${de[1] - B[1]}px) scale(.86)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+      $$('.tu-bb i', z).forEach(e => va(e, an.includes(e.dataset.g) ? [{ transform: `translateX(${ou(e.dataset.g) - m(e)[0]}px)` }, { transform: 'none' }] : [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'none' }]));
+      if (em) { const x = de[0] - R.left + 'px'; va(em, [{ opacity: 1, left: x }, { opacity: 1, left: x, transform: 'scale(1.25)', offset: .5 }, { opacity: 0, left: x, transform: 'scale(.3)' }], { duration: 760, delay: 800 }); }
+      $$('.tu-rg .rond', z).forEach((e, i) => { const p = m(e); va(e, [{ opacity: 0, transform: `translate(${de[0] - p[0]}px,${de[1] - p[1]}px) scale(.2)` }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 1180 + i * 90, easing: 'cubic-bezier(.2,.9,.3,1.15)' }); });
+      const c = $('.tu-hp .moi', z), C = m(c); $$('.tu-vo', z).forEach((e, i) => { e.style.left = de[0] - Z.left + 'px'; e.style.top = de[1] - Z.top + 'px'; va(e, [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: `translate(${(C[0] - de[0]) * .5}px,${(C[1] - de[1]) * .45}px)`, offset: .45 }, { opacity: 0, transform: `translate(${C[0] - de[0]}px,${C[1] - de[1]}px) scale(.35)` }], { duration: 900, delay: 2250 + i * 260 }); });
+      va(c, [{ boxShadow: '0 0 0 0 #FCD116', transform: 'none' }, { boxShadow: '0 0 0 5px #FCD116', transform: 'scale(1.22)', offset: .55 }, { boxShadow: '0 0 0 2.5px #FCD116', transform: 'none' }], { duration: 620, delay: 3050 });
+    } },
   { k: 'fond', si: () => 1, t: () => ['Une photo derrière ton agenda', 'A photo behind your planner'], x: () => ['Touche un motif pour l’essayer. Tu peux aussi mettre une photo à toi : elle reste sur ton appareil.', 'Tap a pattern to try it. You can use a photo of yours too: it stays on your device.'], a: () => [['Mettre ma photo', 'Use my photo'], 'image', () => A.nvFond()],
     h() { const s = html.dataset.theme === 'dark' ? 1 : 0, l = estPro() ? [['8:00', t('Ouverture', 'Opening'), '#007A5E'], ['11:30', t('Rencontre d’équipe', 'Team meeting'), '#3F62E6'], ['18:00', t('Course à pied', 'Run'), '#C2410C']] : [['8:30', t('Calcul', 'Calculus'), '#3F62E6'], ['13:30', t('Labo de physique', 'Physics lab'), '#007A5E'], ['18:00', t('Soccer', 'Soccer'), '#C2410C']];
       return `<div class="tu-fd" aria-hidden="true"><i></i><b></b></div><div class="tu-ag" aria-hidden="true"><b>${maj(dLong(auj()))}</b>${l.map(x => `<span style="--k:${x[2]}"><time>${x[0]}</time>${x[1]}</span>`).join('')}</div><div class="tu-mo" role="group" aria-label="${t('Choisir un motif', 'Choose a pattern')}">${Object.keys(FONDS).map(k => `<button type="button" data-a="tuFond" data-k="${k}" aria-pressed="false" aria-label="${tr(FONDS[k].n)}"><i style="background:url('${foDessin(k, s)}') 50% 100%/${FONDS[k].t ? Math.round(FONDS[k].t * .34) + 'px' : 'cover'}"></i></button>`).join('')}</div>`; },
@@ -7239,7 +7284,7 @@ const TUTO = [
     ex: 1, h: () => `<div class="tu-ap"><div class="tu-ro">${tuGens().slice(0, 2).map(p => `<span>${avatar(p)}<small>${esc(p.n)}</small></span>`).join('')}</div><p><b>${estPro() ? t('Équipe du matin', 'Morning team') : t('Calcul 1', 'Calculus 1')}</b><span>${t('Appel en cours', 'Call in progress')}</span></p><button type="button" class="btn" data-a="tuRejoindre">${ic('tel')}${t('Rejoindre', 'Join')}</button></div>` },
   { k: 'reseau', si: () => reseauOuvert(), t: () => ['Trouve du monde sur ton campus', 'Find people on your campus'], x: () => ['Cours, associations, sport, communauté camerounaise. Touche « Demander à rejoindre » : c’est la personne qui tient le groupe qui te répond.', 'Classes, associations, sport, the Cameroonian community. Tap “Ask to join”: the person who runs the group answers you.'], a: () => [['Voir les groupes ouverts', 'See the open groups'], 'ecole', () => aller('dec')],
     ex: 1, h: () => { const g = [t('Étudiants camerounais', 'Cameroonian students'), t('Entraide, sorties, premiers jours au pays', 'Help, outings, first days in the country')]; return `<div class="carte tu-gr"><div>${avatar({ n: g[0], c: '#007A5E' })}<span><b>${g[0]}</b><small>${g[1]}</small></span></div><button type="button" class="btn l" data-a="tuDemander">${ic('equipe')}${t('Demander à rejoindre', 'Ask to join')}</button></div>`; } },
-  { k: 'fin', si: () => 1, t: () => [S.pn ? 'À toi, ' + S.pn : 'À toi', S.pn ? 'Your turn, ' + S.pn : 'Your turn'], x: () => ['Ton agenda n’a pas bougé. Tu reverras tout ça dans « Plus », puis « Aide ».', 'Your planner hasn’t changed. You can see all this again under “More”, then “Help”.'],
+  { k: 'fin', si: () => 1, t: () => [S.pn ? 'À toi, ' + S.pn : 'À toi', S.pn ? 'Your turn, ' + S.pn : 'Your turn'], x: () => ['Ton agenda n’a pas bougé. Tu reverras tout ça dans les réglages, puis « Aide ».', 'Your planner hasn’t changed. You can see all this again in Settings, then “Help”.'],
     h: () => `<div class="tu-fi">${etoile('')}</div>`,
     bas: () => (campusPret() ? tuVers('essai', 'bulle', t('Essayer la discussion', 'Try the chat'), t('Un groupe pour t’entraîner, rien ne part', 'A practice group, nothing gets sent')) + tuVers(S.gp.length ? 'nvGroupes' : 'gpCreer', S.gp.length ? 'equipe' : 'plus', S.gp.length ? t('Ouvrir mes groupes', 'Open my groups') : t('Créer mon premier groupe', 'Create my first group'), S.gp.length ? pluriel(S.gp.length, t('groupe', 'group'), t('groupes', 'groups')) : t('Tu envoies un lien, et c’est parti', 'Send a link, and you’re set')) : '') + tuVers('nvFond', 'image', t('Choisir mon fond', 'Choose my background'), t('Un motif, ou une photo à toi', 'A pattern, or a photo of yours')) }
 ];
@@ -7247,7 +7292,8 @@ const tuVers = (a, i, n, s) => `<div class="li"><button class="li-c tu-ve" data-
 
 A.nouveautes = d => {
   const go = () => {
-    tu.l = TUTO.filter(x => x.si()); tu.n = Math.max(0, tu.l.findIndex(x => x.k === (d && d.k)));
+    const neuf = d && d.neuf, connu = S.gv['n-fond']; // à la mise à jour : seulement ce que cette personne n'a jamais eu. Ce qu'elle a passé la dernière fois reste proposé sur l'accueil, sans s'imposer
+    tu.l = TUTO.filter(x => x.si() && (!neuf || x.k === 'fin' || (!S.gv['n-' + x.k] && (!connu || x.k === 'barre')))); if (neuf && tu.l.length < 2) return; tu.n = Math.max(0, tu.l.findIndex(x => x.k === (d && d.k)));
     feuille({ t: t('Du nouveau', 'What’s new'), plein: 1, h: '<div id="tu"></div>', pied: ' ', ap: () => { tuMontrer(0); tuGlisser($('#tu')); }, ferme: () => { tu.v++; clearInterval(tu.t); if (vue === 'home') rendre(); } });
   };
   if (feuilleOuverte) fermer(() => setTimeout(go, 60)); else go();
@@ -7295,11 +7341,11 @@ A.tuDemander = async (d, b) => { tu.main = 1; const v = tu.v; b.disabled = true;
 /* ---------- Une nouveauté qui arrive plus tard ----------
    Le serveur ou le réseau s'ouvre après la mise à jour : une petite carte le dit sur l'accueil, une seule fois */
 function carteNeuf() {
-  if (enDemo || S.vu !== VERSION || S.tu < 2 || (S.pp.d && !S.pp.x && !S.pp.v)) return ''; const x = TUTO.find(x => x.k !== 'fin' && x.k !== 'fond' && !S.gv['n-' + x.k] && x.si()); if (!x) return '';
+  if (enDemo || S.vu !== VERSION || S.tu < 2 || (S.pp.d && !S.pp.x && !S.pp.v)) return ''; const x = TUTO.find(x => !['fond', 'fin'].includes(x.k) && (x.k !== 'barre' || S.gv['n-fond']) && !S.gv['n-' + x.k] && x.si()); if (!x) return '';
   return `<div class="carte tu-ne"><button data-a="nouveautes" data-k="${x.k}">${etoile('')}<span><b>${esc(tr(x.t()))}</b><small>${t('C’est nouveau. Une minute pour voir.', 'It’s new. One minute to see it.')}</small></span>${ic('d')}</button><button class="ib" data-a="tuPlusTard" aria-label="${t('Cacher cette nouveauté', 'Hide this item')}">${ic('x')}</button></div>`;
 }
-const tuVues = () => { TUTO.forEach(x => { if (x.si()) S.gv['n-' + x.k] = 1; }); };
-A.tuPlusTard = () => { tuVues(); valider(); avis(t('Tu le retrouveras dans « Plus », puis « Aide »', 'You’ll find it under “More”, then “Help”')); };
+const tuVues = () => { S.gv['n-barre'] = 1; TUTO.forEach(x => { if (x.si()) S.gv['n-' + x.k] = 1; }); };
+A.tuPlusTard = () => { tuVues(); valider(); avis(t('Tu le retrouveras dans les réglages, puis « Aide »', 'You’ll find it in Settings, then “Help”')); };
 /* Savoir ce qui est ouvert avant de montrer quoi que ce soit */
 const tuPret = () => auPlus(Promise.all([voirServeur(), voirComptes(), voirSalon().then(() => typeof reseauTour === 'function' ? reseauTour(1) : 0)]).catch(() => { }), 3500);
 
@@ -7378,6 +7424,22 @@ function accueilSalon() {
     { c: '#tete [data-v=cp]', t: t('Et tu as un agenda', 'And you’ve got a planner'), x: estPro() ? t('Derrière cette flèche : ta semaine, tes tâches, ton budget. La visite t’attend sur l’accueil.', 'Behind this arrow: your week, your tasks, your budget. The tour is waiting on your home page.') : t('Derrière cette flèche : tes cours, tes devoirs, ton budget. La visite t’attend sur l’accueil.', 'Behind this arrow: your classes, your homework, your budget. The tour is waiting on your home page.'), ok: t('C’est compris', 'Got it') }
   ]);
 }
+
+/* =====================================================================
+   12d. LA RANGÉE. Ce qui était dans « Plus » : les outils sont sur l'accueil,
+   l'aide et les autres actions en haut des réglages.
+   ===================================================================== */
+/* l : { a : ce qu'on fait, v : où l'on va, i : l'icône, k : la teinte, t : le mot, n : ce qui attend } */
+const rangee = (l, cle) => `<div class="rg-l" data-sc="${cle}">${l.map(x => `<button class="rg-b${x.c ? ' ' + x.c : ''}" data-a="${x.a || 'aller'}"${x.v ? ` data-v="${x.v}"` : ''}><span class="rond"${x.k ? ` style="--k:var(--k-${x.k})"` : ''}>${ic(x.i)}${x.n ? `<b class="nb">${x.n > 99 ? '99+' : x.n}</b>` : ''}</span><span>${x.t}</span></button>`).join('')}</div>`;
+const TEINTE_OUTIL = { bud: 'repas', hb: 'cours', no: 'etude', pom: 'exam', go: 'travail', st: 'perso', ac: 'etude', ct: 'sport', fa: 'rdv', iv: 'perso', km: 'sport', cl: 'cours', tm: 'travail', pj: 'perso', mn: 'sport', sh: 'travail', eq: 'cours', cg: 'repas' };
+const COURT_OUTIL = { st: ['Stats', 'Stats'] }; // le mot tient sous un petit rond
+const rangOutils = () => `<nav class="rg noimp" aria-label="${t('Mes outils', 'My tools')}">${rangee(groupes().find(x => x.id === 'plus').v.map(v => ({ v, i: MODULES[v].ic, k: TEINTE_OUTIL[v] || 'cours', t: tr(COURT_OUTIL[v] || MODULES[v].n), n: nbDe(v) })).concat({ v: 'plus', i: 'grille', c: 'tout', t: t('Tout', 'All') }), 'outils')}</nav>`;
+const rangActions = () => `<div class="rg noimp" role="group" aria-label="${t('Raccourcis', 'Shortcuts')}">${rangee([
+  actif('gardien') && { v: 'gardien', i: 'bouclier', k: 'cours', t: t('Gardien', 'Keeper'), n: nbDe('gardien') },
+  { a: 'aide', i: 'aide', k: 'travail', t: t('Aide', 'Help') }, { a: 'sauvegarde', i: 'telecharger', k: 'cours', t: t('Sauvegarde', 'Backup') }, { a: 'partagerApp', i: 'partage', k: 'repas', t: t('Partager', 'Share') },
+  { a: 'modulesRegler', i: 'grille', k: 'perso', t: t('Mes pages', 'My pages') }, { a: 'retour', i: 'bulle', k: 'sport', t: t('Ton avis', 'Feedback') }, !enDemo && { a: 'demoChoix', i: 'oeil', k: 'etude', t: t('Exemple', 'Sample') }
+].filter(Boolean), 'actions')}</div>`;
+const visiteOutils = large => [{ c: '#vue .rg', m: 2, t: t('Tes outils', 'Your tools'), x: t('Budget, notes, Pomodoro : un toucher et tu y es. ', 'Budget, notes, Pomodoro: one tap and you’re there. ') + (large ? '' : t('Glisse la rangée pour voir les autres. ', 'Swipe the row to see the others. ')) + t('« Tout » te laisse choisir les tiens.', '“All” lets you choose yours.') }];
 
 /* =====================================================================
    12e. DÉMÉNAGER : l'ancienne adresse (GitHub) garde son agenda à elle.
@@ -7568,7 +7630,7 @@ const _seul = (() => { try { return window.top === window.self; } catch (e) { re
 (function demarrer() {
   _histo = _seul; chargerEtat(); const lg = stock.lire('agenda-cm-langue'); if (!S.pf && lg) S.l = L = lg === 'en' ? 'en' : 'fr'; const cs = stock.lire(CLE_THEME); if (!S.pf && /^(dark|light)$/.test(cs || '')) S.th = cs;
   ag.v = S.av || 'mois'; remplacer({}); poReprendre(); nouveauJour0(); appliquer(); if (S.pf) ouvrirApp(); else ouvrirVitrine();
-  verifierAdresse(); lienRecu().then(fait => { if (fait || !S.pf || enDemo) return; if (S.vu !== VERSION) { S.vu = VERSION; if (S.tu < 2) S.tu = 2; sauver(); tuPret().then(() => setTimeout(() => { if (vue === 'home' && auCalme() && !enDemo && html.dataset.etat === 'app') A.nouveautes(); }, 300)); } else if (S.tu < 2) setTimeout(visite, 700); else setTimeout(penserSauvegarde, 4000); });
+  verifierAdresse(); lienRecu().then(fait => { if (fait || !S.pf || enDemo) return; if (S.vu !== VERSION) { S.vu = VERSION; if (S.tu < 2) S.tu = 2; sauver(); tuPret().then(() => setTimeout(() => { if (vue === 'home' && auCalme() && !enDemo && html.dataset.etat === 'app') A.nouveautes({ neuf: 1 }); }, 300)); } else if (S.tu < 2) setTimeout(visite, 700); else setTimeout(penserSauvegarde, 4000); });
   brancherMisesAJour(); battement(); if (po.fin && po.fin <= Date.now()) poFini(); try { if (S.pf && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
   html.classList.add('pret'); const tot = html._tot; if (tot) { html._tot = null; tot.removeAttribute('aria-busy'); if (html.dataset.etat === 'visite') tot.click(); } // touché pendant le chargement
 })();
