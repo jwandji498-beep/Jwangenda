@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Étudiants camerounais : agenda gratuit et groupes, Jwangenda</title>
+<meta name="description" content="Un agenda gratuit pour tes cours et tes examens, avec un coin pour trouver une association, un groupe d’étude ou un coup de main entre étudiants camerounais.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#F4F6F5">
+<link rel="canonical" href="https://jwangenda.jwandji498.workers.dev/etudiants-camerounais">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jwangenda.jwandji498.workers.dev/etudiants-camerounais">
+<meta property="og:site_name" content="Jwangenda">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:title" content="Étudiants camerounais, on se retrouve ici">
+<meta property="og:description" content="Un agenda gratuit, avec un coin pour trouver une association, un groupe d’étude ou un coup de main.">
+<meta property="og:image" content="https://jwangenda.jwandji498.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jwangenda : un drapeau vert, rouge et jaune qui devient un emploi du temps">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Avant le premier affichage : le thème et la langue déjà choisis dans l'agenda. Rien ne sort de l'appareil. */
+(function (d) {
+  if (location.protocol === 'http:' && !/(^|\.)localhost$|^127\./.test(location.hostname)) { location.replace(location.href.replace('http:', 'https:')); return; }
+  var s = '', th = '', l = ''; try { s = localStorage.getItem('agenda-cm') || ''; th = localStorage.getItem('agenda-cm-theme') || ''; l = localStorage.getItem('agenda-cm-langue') || ''; } catch (e) { }
+  var a = /"pf":"/.test(s); if (a) { th = (/"th":"(dark|light)"/.exec(s) || [])[1] || ''; l = (/"l":"(fr|en)"/.exec(s) || [])[1] || l; }
+  d.setAttribute('data-theme', /^(dark|light)$/.test(th) ? th : window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  d.setAttribute('data-l', (/[?&]l=(fr|en)\b/.exec(location.search) || [])[1] || (l === 'en' ? 'en' : 'fr'));
+})(document.documentElement);
+</script>
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--g:#007A5E;--g-doux:#E1F0EB;--sur-g:#fff;--r:#CE1126;--y:#FCD116;--fond:#F4F6F5;--carte:#fff;--creux:#E9EEEB;--encre:#12201A;--gris:#56655E;--trait:#DBE3DF;--ff:Gabarito,ui-rounded,"Trebuchet MS",system-ui,sans-serif;--ft:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[data-theme=dark]{--g:#2BB58D;--g-doux:#12332A;--sur-g:#04140F;--fond:#0D1310;--carte:#151D19;--creux:#1E2924;--encre:#EDF3F0;--gris:#9BABA3;--trait:#26322D;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 1rem/1.5 var(--ft);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#007A5E 33.33%,#CE1126 0 66.66%,#FCD116 0)}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,dt{font-family:var(--ff);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}p,dd{text-wrap:pretty}
+a{color:var(--g)}button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:8px}
+svg.i{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+.haut{display:flex;align-items:center;justify-content:space-between;height:67px;padding-top:3px}
+.marque{display:flex;align-items:center;gap:9px;min-height:44px;font:700 1.32rem var(--ff);letter-spacing:-.01em;color:var(--encre);text-decoration:none}.marque svg{width:32px;height:32px}
+#lg{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin-right:-10px;font:600 1rem var(--ff);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 30px;border-radius:999px;background:var(--g);color:var(--sur-g);font:700 1.12rem/1.2 var(--ff);text-decoration:none;transition:background .15s,transform .1s}.btn:active{transform:scale(.98)}
+.ac{font-size:1.12rem;max-width:46ch}.gris{color:var(--gris)}
+
+.h{display:grid;gap:36px;padding:26px 0 40px}
+h1{font-size:clamp(2rem,10vw,3.9rem);line-height:1;font-weight:800;letter-spacing:-.035em}
+.h .ac{margin:18px 0 24px}.h .gris{margin-top:14px;font-size:.98rem}
+
+/* Le drapeau : trois bandes, trois journées. On le touche, il change */
+.dra{position:relative;display:block;width:100%;text-align:left}
+.dra .js,.dra .bd{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;transition:gap .8s cubic-bezier(.6,0,.15,1)}
+.dra .js b{padding:0 2px 7px;font:600 .92rem var(--ff);color:var(--gris);transition:opacity .4s .4s}
+.dra .bd{height:clamp(236px,64vw,330px)}
+.co{display:grid;grid-template-rows:var(--l);gap:6px;min-width:0;transition:gap .8s cubic-bezier(.6,0,.15,1)}
+.co span{display:block;min-width:0;padding:9px 10px;border-radius:12px;background:var(--k);color:var(--t);font:600 .92rem/1.2 var(--ft);overflow:hidden;transition:border-radius .8s,color .4s .4s}.co span small{display:block;margin-top:3px;font-size:.82rem;font-weight:500}
+.co .b2{display:grid;align-content:end}.co.c1{--k:#007A5E;--t:#fff;--l:1.25fr 1fr}.co.c2{--k:#CE1126;--t:#fff;--l:1fr 1fr}.co.c3{--k:#FCD116;--t:#12201A;--l:.8fr 1.2fr}
+.dra .et{position:absolute;left:50%;top:calc(50% + 14px);width:42px;height:42px;transform:translate(-50%,-50%);fill:#FCD116;stroke:var(--fond);stroke-width:2.2;paint-order:stroke;transition:all .8s cubic-bezier(.6,0,.15,1)}
+.dra.plein .bd,.dra.plein .co{gap:0}.dra.plein .js b{opacity:0;transition-delay:0s}.dra.plein .co span{border-radius:0;color:transparent;transition-delay:0s}
+.dra.plein .co.c1 span:first-child{border-radius:14px 0 0}.dra.plein .co.c1 span:last-child{border-radius:0 0 0 14px}.dra.plein .co.c3 span:first-child{border-radius:0 14px 0 0}.dra.plein .co.c3 span:last-child{border-radius:0 0 14px}
+.dra.plein .et{width:92px;height:92px;stroke-width:0}
+
+.s{padding:40px 0}h2{font-size:clamp(1.75rem,6.4vw,2.6rem);font-weight:800;letter-spacing:-.025em;max-width:20ch}.s>.ac{margin-top:14px}
+h3{font-size:1.28rem;font-weight:700}
+
+/* Les trois gestes, chacun à côté du vrai morceau d'écran */
+.pas{margin-top:28px;display:grid;gap:30px}
+.pas li{display:grid;gap:16px}.pas .tx{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start}.pas .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--y);color:#12201A;font:800 1.1rem var(--ff)}.pas .tx h3{padding-top:6px}.pas .tx p{margin-top:6px;color:var(--gris);max-width:42ch}
+.ap{padding:18px;border-radius:20px;background:var(--carte);min-width:0}
+.ap .r{display:flex;align-items:center;gap:13px;min-width:0}.ap .r>div{flex:1;min-width:0}.ap small{display:block;color:var(--gris);font-size:.88rem;line-height:1.35}.ap strong{display:block;font:600 1.04rem/1.25 var(--ff)}
+.rd{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--g-doux);color:var(--g);flex:none}
+.se{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding:4px;border-radius:999px;background:var(--creux);font:600 .94rem var(--ff);color:var(--gris);text-align:center}.se i{font-style:normal;padding:8px 4px;border-radius:999px}.se i:first-child{background:var(--carte);color:var(--encre)}html[data-theme=dark] .se i:first-child{background:#35443D}
+.fl{display:grid;place-items:center;width:50px;height:34px;border-radius:9px;background:linear-gradient(90deg,#007A5E 33.33%,#CE1126 0 66.66%,#FCD116 0);flex:none}.fl svg{width:14px;height:14px;fill:#FCD116}
+.in{position:relative;width:50px;height:30px;border-radius:999px;background:var(--g);flex:none}.in::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.pi{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:999px;background:var(--g);color:var(--sur-g);font:600 .98rem/1.2 var(--ff)}
+.ex{margin-top:12px;font-size:.92rem;color:var(--gris)}
+.vi{margin-top:26px;padding:18px 20px;border-radius:20px;background:var(--creux);max-width:62ch}.vi b{font:700 1.08rem var(--ff)}
+
+.de{display:grid;gap:28px 56px;margin-top:26px}.li{display:grid;gap:10px;margin-top:12px}.li li{position:relative;padding-left:22px;line-height:1.45}.li li::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:5px;border-radius:3px;background:var(--k,var(--g))}
+.li2{gap:10px 56px}.li2 .li{margin:0}.no{margin-top:26px;color:var(--gris);max-width:62ch}
+
+.as{margin:26px 0;padding:46px 0 50px;background:#00523F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.09' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M44 6l38 38-38 38-38-38z' stroke-width='2.8' stroke-dasharray='6 4.6'/%3E%3Cpath d='M44 18l26 26-26 26-26-26z' stroke-width='2.4' stroke-dasharray='6 4.6'/%3E%3Cpath d='M44 30l14 14-14 14-14-14z' stroke-width='2.6' stroke-dasharray='6 4.6'/%3E%3Cpath d='M88 22l11-11 11 11l11-11 11 11l11-11 11 11l11-11 11 11' stroke-width='2.6' stroke-dasharray='6 4.6'/%3E%3Cpath d='M88 39l11-11 11 11l11-11 11 11l11-11 11 11l11-11 11 11' stroke-width='2.6' stroke-dasharray='6 4.6'/%3E%3Cpath d='M88 56l11-11 11 11l11-11 11 11l11-11 11 11l11-11 11 11' stroke-width='2.6' stroke-dasharray='6 4.6'/%3E%3Cpath d='M88 73l11-11 11 11l11-11 11 11l11-11 11 11l11-11 11 11' stroke-width='2.6' stroke-dasharray='6 4.6'/%3E%3Ccircle cx='132' cy='132' r='35' stroke-width='2.8' stroke-dasharray='6 4.6'/%3E%3Ccircle cx='132' cy='132' r='23' stroke-width='2.4' stroke-dasharray='6 4.6'/%3E%3Ccircle cx='132' cy='132' r='11' stroke-width='2.6'/%3E%3C/g%3E%3Cpath fill='%23fff' fill-opacity='.09' d='M11 100l9 15h-18zM33 100l9 15h-18zM55 100l9 15h-18zM77 100l9 15h-18zM22 119l9 15h-18zM44 119l9 15h-18zM66 119l9 15h-18zM33 138l9 15h-18zM55 138l9 15h-18zM44 157l9 15h-18z'/%3E%3C/svg%3E") 50% 0/176px;color:#fff}.as h2{color:#fff}.as p{margin-top:16px;max-width:52ch;font-size:1.1rem}
+
+.pu{display:grid;gap:22px;margin-top:24px}.pu dt{font-size:1.2rem;font-weight:700}.pu dd{margin-top:5px;color:var(--gris);max-width:44ch}
+
+.fin{padding:34px 0 30px}.fin .ac{font:700 1.24rem/1.3 var(--ff)}.env{display:inline-flex;align-items:center;gap:9px;min-height:46px;margin-top:4px;color:var(--g);font:600 1.06rem var(--ff);text-decoration:underline;text-underline-offset:4px}.fin .mot{min-height:24px;color:var(--gris)}
+footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--trait);text-align:center;font-size:.96rem;color:var(--gris)}footer a{display:inline-flex;align-items:center;min-height:44px}footer p+p{margin-top:4px;font:600 .96rem var(--ff)}footer .st{width:14px;height:14px;fill:#FCD116;stroke:#B98D15;stroke-width:1.4;vertical-align:-1px;margin-left:4px}
+
+@media(hover:hover){.btn:hover{background:#00624B}html[data-theme=dark] .btn:hover{background:#4CC7A3}.env:hover,#lg:hover,footer a:hover{text-decoration-thickness:2px;text-decoration-line:underline}}
+@media(min-width:700px){.de{grid-template-columns:1fr 1fr}.pu{grid-template-columns:repeat(3,1fr);gap:22px 40px}}
+@media(min-width:900px){
+  .h{grid-template-columns:1.05fr 1fr;align-items:center;gap:56px;padding:34px 0 64px}h1{font-size:clamp(2.9rem,4.5vw,3.5rem)}.dra .bd{height:340px}.co span{padding:12px 14px;font-size:1rem}.co span small{font-size:.9rem}
+  .s{padding:58px 0}.as{padding:70px 0 76px;margin:30px 0}
+  /* Un seul écran, coupé en trois : chaque geste est en face de son morceau */
+  .pas{gap:0;margin-top:34px}.pas li{grid-template-columns:1fr 1.12fr;gap:56px;align-items:stretch}.pas .tx{align-content:center;padding:22px 0}.ap{padding:26px 30px;border-radius:0;display:grid;align-content:center}.pas li:first-child .ap{border-radius:24px 24px 0 0}.pas li:last-child .ap{border-radius:0 0 24px 24px}.pas li+li .ap{border-top:1px solid var(--trait)}.pi{justify-self:start}.ex{margin-left:calc(47.2% + 26px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#007A5E"/><path d="M34 14v26a10 10 0 0 1-20 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path transform="translate(39.5 6) scale(.9)" fill="#FCD116" d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></symbol><symbol id="et" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></symbol><symbol id="ecole" viewBox="0 0 24 24"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></symbol><symbol id="gens" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="envoi" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol></svg>
+
+<div class="w">
+<header class="haut"><a class="marque" href="./"><svg aria-hidden="true"><use href="#logo"/></svg>Jwangenda</a><a id="lg" href="?l=en" lang="en">English</a></header>
+</div>
+<main>
+<div class="w">
+<section class="h">
+<div>
+<h1 data-en="Cameroonian students,<br>meet here.">Étudiants camerounais,<br>on se retrouve ici.</h1>
+<p class="ac" data-en="Jwangenda is a free planner for your classes and your exams. Inside, there’s a corner to find an association, a study group or a helping hand, in Cameroon and elsewhere.">Jwangenda est un agenda gratuit pour tes cours et tes examens. Dedans, il y a un coin pour trouver une association, un groupe d’étude ou un coup de main, au Cameroun et ailleurs.</p>
+<a class="btn" href="./?go=dec" data-en="Open the planner">Ouvrir l’agenda</a>
+<p class="gris" data-en="Free, with no ads. An account is optional.">Gratuit, sans publicité. Le compte est facultatif.</p>
+</div>
+<button class="dra" id="dra" type="button" aria-label="Un drapeau vert, rouge et jaune dont les trois bandes sont trois journées d’agenda" data-en-l="A green, red and yellow flag whose three stripes are three days in a planner"><span class="js" aria-hidden="true"><b data-en="Mon">Lun</b><b data-en="Wed">Mer</b><b data-en="Sat">Sam</b></span><span class="bd" aria-hidden="true"><span class="co c1"><span data-en="Algebra<small>8:00</small>">Algèbre<small>8:00</small></span><span data-en="Study group<small>14:00</small>">Groupe d’étude<small>14:00</small></span></span><span class="co c2"><span data-en="Chemistry exam<small>10:00</small>">Examen de chimie<small>10:00</small></span><span class="b2" data-en="Group meeting<small>17:30</small>">Réunion de l’asso<small>17:30</small></span></span><span class="co c3"><span data-en="Basketball<small>10:00</small>">Basket<small>10:00</small></span><span data-en="Ndolé at Samuel’s<small>19:00</small>">Ndolé chez Samuel<small>19:00</small></span></span></span><svg class="et" viewBox="0 0 24 24" aria-hidden="true"><use href="#et"/></svg></button>
+</section>
+
+<section class="s">
+<h2 data-en="Three steps to find each other">Trois gestes pour se retrouver</h2>
+<p class="ac" data-en="It all happens in the planner, on the Discover page.">Tout se passe dans l’agenda, à la page Découvrir.</p>
+<ol class="pas">
+<li><div class="tx"><span class="n" aria-hidden="true">1</span><div><h3 data-en="Pick your school">Choisis ton école</h3><p data-en="The list covers Cameroon, Canada, France, Belgium and more. Yours isn’t there? Type its name.">La liste couvre le Cameroun, le Canada, la France, la Belgique et d’autres pays. La tienne n’y est pas ? Écris son nom.</p></div></div><div class="ap" aria-hidden="true"><div class="r"><span class="rd"><svg class="i"><use href="#ecole"/></svg></span><div><small data-en="My school">Mon école</small><strong>Université du Fleuve</strong></div></div><div class="se"><i data-en="My school">Mon école</i><i data-en="Cameroon">Cameroun</i><i data-en="Everywhere">Partout</i></div></div></li>
+<li><div class="tx"><span class="n" aria-hidden="true">2</span><div><h3 data-en="Turn on “Cameroonian community”">Allume « Communauté camerounaise »</h3><p data-en="You see Cameroonian associations and groups: at your school, in your country, or everywhere.">Tu vois les associations et les groupes camerounais : dans ton école, dans ton pays, ou partout.</p></div></div><div class="ap" aria-hidden="true"><div class="r"><span class="fl"><svg viewBox="0 0 24 24"><use href="#et"/></svg></span><div><strong data-en="Cameroonian community">Communauté camerounaise</strong><small data-en="Associations and groups, here and back home.">Associations et groupes, d’ici et du pays.</small></div><span class="in"></span></div></div></li>
+<li><div class="tx"><span class="n" aria-hidden="true">3</span><div><h3 data-en="Ask to join">Demande à rejoindre</h3><p data-en="The person who runs the group reads your note and answers. If it’s a yes, the chat opens.">La personne qui s’occupe du groupe lit ton mot et te répond. Si c’est oui, la discussion s’ouvre.</p></div></div><div class="ap" aria-hidden="true"><div class="r"><span class="rd"><svg class="i"><use href="#gens"/></svg></span><div><strong>Les Lions du Fleuve</strong><small data-en="Cameroonian students on campus. New faces welcome.">Les étudiants camerounais du campus. On accueille les nouvelles têtes.</small></div></div><span class="pi" data-en="Ask to join">Demander à rejoindre</span></div></li>
+</ol>
+<p class="ex" data-en="Made-up school and group, just to show you.">École et groupe inventés, pour te montrer.</p>
+<p class="vi" data-en="<b>Nothing for your school yet?</b> Open the first group, and send its link to the people you know. It has to start with someone."><b>Rien encore pour ton école ?</b> Ouvre le premier groupe, et envoie son lien aux gens que tu connais. Il faut bien que ça commence par quelqu’un.</p>
+</section>
+
+<section class="s">
+<h2 data-en="A helping hand, from arrival to graduation">Un coup de main, de l’arrivée au diplôme</h2>
+<div class="de">
+<div><h3 data-en="You’re just arriving">Tu arrives</h3><ul class="li"><li data-en="A room to start with">Une chambre pour commencer</li><li data-en="Someone waiting for you at the airport">Quelqu’un qui t’attend à l’aéroport</li><li data-en="Answers about the paperwork">Des réponses pour les papiers</li></ul></div>
+<div style="--k:var(--r)"><h3 data-en="You’ve been here a while">Tu es là depuis un moment</h3><ul class="li"><li data-en="A textbook to sell or give away">Un manuel à revendre ou à donner</li><li data-en="A ride to share">Un trajet à partager</li><li data-en="A subject you can explain">Une matière que tu sais expliquer</li></ul></div>
+</div>
+<p class="no" data-en="A post stays up for 30 days. People reply in private, and your number stays with you. Never pay in advance to someone you haven’t met.">Une annonce reste 30 jours. On te répond en privé, et ton numéro reste chez toi. Ne paie jamais d’avance à quelqu’un que tu n’as pas rencontré.</p>
+</section>
+</div>
+
+<section class="as"><div class="w">
+<h2 data-en="Do you run an association?">Tu t’occupes d’une association ?</h2>
+<p data-en="Open a group and post it. People ask to join, and you choose. A meeting, a match, a party: share the date, and everyone adds it to their planner with one tap. For a small meeting, call each other from the group, six people at most.">Ouvre un groupe et publie sa fiche. Les gens demandent à entrer, et tu choisis. Une réunion, un match, une fête : tu partages la date, et chacun l’ajoute à son agenda d’un seul toucher. Pour une petite réunion, appelez-vous depuis le groupe, à six au plus.</p>
+<p data-en="There’s a poster ready too, with a code to scan. Pin it to the notice board, or send it in your chats.">Une affiche est déjà prête, avec un code à scanner. Colle-la au babillard, ou envoie-la dans vos discussions.</p>
+</div></section>
+
+<div class="w">
+<section class="s">
+<h2 data-en="And every day, a real planner">Et tous les jours, un vrai agenda</h2>
+<div class="de li2">
+<ul class="li"><li data-en="Your classes, homework and exams, with the countdown">Tes cours, tes devoirs et tes examens, avec le compte à rebours</li><li data-en="Your averages, out of 20 or as a percentage">Tes moyennes, sur 20 ou en pourcentage</li><li data-en="Your budget, in CFA francs, dollars or euros">Ton budget, en francs CFA, en dollars ou en euros</li></ul>
+<ul class="li"><li data-en="It works offline once you’ve opened it: handy when your data runs out">Il marche sans internet une fois ouvert : pratique quand le forfait est fini</li><li data-en="Ndop, toghu or your own photo in the background">Le ndop, le toghu ou ta photo en arrière-plan</li><li data-en="In French and in English">En français et en anglais</li></ul>
+</div>
+</section>
+
+<section class="s">
+<h2 data-en="What’s public, and what isn’t">Ce qui est public, et ce qui ne l’est pas</h2>
+<dl class="pu">
+<div><dt data-en="Public">Public</dt><dd data-en="Groups and ads you post on the network. People see your first name, your school and your text. Leave out addresses and phone numbers.">Les groupes et les annonces que tu publies. On y voit ton prénom, ton école et ton texte. N’y mets ni adresse, ni numéro de téléphone.</dd></div>
+<div><dt data-en="Encrypted">Chiffré</dt><dd data-en="Your group’s messages, voice messages and documents. They are encrypted before they leave, with the group’s key. So are calls, from device to device.">Les messages, les vocaux et les documents de ton groupe. Ils sont chiffrés avant de partir, avec la clé du groupe. Les appels aussi, d’un appareil à l’autre.</dd></div>
+<div><dt data-en="16 or older">16 ans ou plus</dt><dd data-en="That’s the age to post or to ask to join. If you’re not yet of legal age in your country, ask a parent first.">C’est l’âge pour publier ou demander à entrer. Si tu n’as pas l’âge de la majorité dans ton pays, demande d’abord l’accord d’un parent.</dd></div>
+</dl>
+</section>
+
+<section class="fin">
+<p class="ac" data-en="Know someone this could help?">Tu connais quelqu’un que ça aiderait ?</p>
+<button class="env" id="env" type="button"><svg class="i" aria-hidden="true"><use href="#envoi"/></svg><span data-en="Send them this page">Envoie-lui cette page</span></button>
+<p class="mot" id="mot" role="status"></p>
+</section>
+</div>
+</main>
+<footer class="w"><p><a href="./" data-en="Jwangenda, the free planner for school and work">Jwangenda, l’agenda gratuit pour les études et le travail</a></p><p lang="en">by Junior Wandji<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><use href="#et"/></svg></p></footer>
+
+<script>
+(function (d) {
+  var h = d.documentElement, $ = function (i) { return d.getElementById(i); }, tous = function (s) { return [].slice.call(d.querySelectorAll(s)); }, U = 'https://jwangenda.jwandji498.workers.dev/etudiants-camerounais', titre = d.title, L = h.getAttribute('data-l');
+  var garde = function (n) { try { localStorage.setItem('agenda-cm-langue', n); } catch (e) { } };
+  tous('[data-en]').forEach(function (e) { e._fr = e.innerHTML; }); tous('[data-en-l]').forEach(function (e) { e._fr = e.getAttribute('aria-label'); });
+  function langue(l) {
+    L = l; var en = l === 'en'; h.lang = l; d.title = en ? 'Cameroonian students: free planner and groups, Jwangenda' : titre;
+    tous('[data-en]').forEach(function (e) { e.innerHTML = en ? e.getAttribute('data-en') : e._fr; }); tous('[data-en-l]').forEach(function (e) { e.setAttribute('aria-label', en ? e.getAttribute('data-en-l') : e._fr); });
+    var b = $('lg'); b.textContent = en ? 'Français' : 'English'; b.lang = en ? 'fr' : 'en'; b.href = en ? '?l=fr' : '?l=en'; $('mot').textContent = '';
+  }
+  if (L === 'en') langue('en');
+  $('lg').addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); langue(L === 'en' ? 'fr' : 'en'); garde(L); try { history.replaceState(null, '', location.pathname); } catch (x) { } });
+  /* Le drapeau s'ouvre en trois journées, et se referme quand on le touche */
+  var f = $('dra'); if (!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) { f.classList.add('plein'); setTimeout(function () { f.classList.remove('plein'); }, 1100); }
+  f.addEventListener('click', function () { f.classList.toggle('plein'); });
+  $('env').addEventListener('click', function () {
+    var u = U + (L === 'en' ? '?l=en' : ''), dit = function (t) { $('mot').textContent = t; }, copie = function () { return navigator.clipboard.writeText(u).then(function () { dit(L === 'en' ? 'Link copied. Paste it wherever you like.' : 'Lien copié. Colle-le où tu veux.'); }); };
+    if (navigator.share) navigator.share({ title: d.title, url: u }).catch(function () { }); else if (navigator.clipboard) copie().catch(function () { dit(u); }); else dit(u);
+  });
+  var m = d.querySelector('meta[name=theme-color]'); if (h.getAttribute('data-theme') === 'dark') m.content = '#0D1310';
+})(document);
+</script>
+</body>
+</html>
