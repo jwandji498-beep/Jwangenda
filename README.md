@@ -24,7 +24,7 @@ Pas envie de partir de zéro ? Touche « Voir un exemple déjà rempli » sur la
 
 **Sur tous tes appareils** : connecte-toi avec Google, un e-mail ou un numéro de téléphone, ou relie-les en scannant un carré. Ils restent à jour tout seuls.
 
-**Avec ton groupe** : un lien, et tout le monde entre. Vous voyez les moments où tout le monde est libre, et vous vous parlez au même endroit : messages, vocaux, photos, documents, sondages, appels audio et vidéo jusqu'à six. Un examen ou une réunion partagés entrent dans l'agenda de chacun d'un toucher.
+**Avec ton groupe** : un lien, et tout le monde entre. Vous voyez les moments où tout le monde est libre, et vous vous parlez au même endroit : messages, emojis, autocollants, vocaux, photos, documents, sondages, appels audio et vidéo jusqu'à six. Un examen ou une réunion partagés entrent dans l'agenda de chacun d'un toucher.
 
 **Entre campus** : tu publies la fiche de ton groupe, les autres demandent à le rejoindre et c'est toi qui réponds. Il y a aussi les annonces entre étudiants (logement, livres, trajets, coup de main), et un coin pour la [communauté camerounaise](https://jwangenda.jwandji498.workers.dev/etudiants-camerounais).
 
@@ -36,7 +36,7 @@ Pas envie de partir de zéro ? Touche « Voir un exemple déjà rempli » sur la
 
 Compte facultatif, aucun cookie, aucun traceur. Les données sont dans le `localStorage` du navigateur, avec une copie automatique par jour d'utilisation. Une semaine partagée voyage dans le lien lui-même, après le `#`, une partie que le navigateur n'envoie jamais au serveur. Une politique de sécurité (CSP) empêche la page d'envoyer des données ailleurs que chez son petit serveur.
 
-Ce serveur ne sert que si tu allumes une option. Pour les rappels, il garde seulement des heures. Pour relier deux appareils ou rejoindre un groupe, il garde un paquet chiffré sur ton appareil (AES-256, clé tirée d'un code qui n'est jamais envoyé) : il ne peut pas le lire. Les messages, les vocaux et les documents d'un groupe sont chiffrés de la même façon. Un appel va d'un appareil à l'autre, sans passer par ce serveur. Une fiche ou une annonce sur le réseau entre campus, elle, est publique : tout le monde peut la lire. Un compte par e-mail ou téléphone garde ce code chiffré avec le mot de passe. Seule exception : avec la connexion Google, le serveur garde le code lui-même. Son code source est public : [jwangenda-rappels](https://github.com/jwandji498-beep/jwangenda-rappels).
+Ce serveur ne sert que si tu allumes une option. Pour les rappels, il garde seulement des heures. Pour relier deux appareils ou rejoindre un groupe, il garde un paquet chiffré sur ton appareil (AES-256, clé tirée d'un code qui n'est jamais envoyé) : il ne peut pas le lire. Les messages, les vocaux et les documents d'un groupe sont chiffrés de la même façon. Un appel va d'un appareil à l'autre. Quand deux réseaux ne se trouvent pas, la voix fait un détour par ce serveur, toujours chiffrée, et il ne garde rien. Une fiche ou une annonce sur le réseau entre campus, elle, est publique : tout le monde peut la lire. Un compte par e-mail ou téléphone garde ce code chiffré avec le mot de passe. Seule exception : avec la connexion Google, le serveur garde le code lui-même. Son code source est public : [jwangenda-rappels](https://github.com/jwandji498-beep/jwangenda-rappels).
 
 ## Technique
 
@@ -46,10 +46,10 @@ Ce serveur ne sert que si tu allumes une option. Pour les rappels, il garde seul
 | Hors ligne | `sw.js` garde une copie et propose la mise à jour quand le site change |
 | Navigateurs | Écrit pour Chrome 80 et plus, Safari 14 et plus, Firefox récent |
 | Accessibilité | Clavier, lecteurs d'écran, texte agrandi à 130 %, mouvements réduits, thème sombre ; vérifiée avec axe sur toutes les pages |
-| Taille | Environ 420 Ko à télécharger la première fois, polices comprises, puis plus rien |
+| Taille | Environ 490 Ko à télécharger la première fois, polices comprises, puis plus rien |
 | Langues | Français et anglais |
 
-Polices : [Gabarito](https://fonts.google.com/specimen/Gabarito) et [Familjen Grotesk](https://fonts.google.com/specimen/Familjen+Grotesk) (licence OFL). Icônes : [Lucide](https://lucide.dev) (licence ISC).
+Polices : [Gabarito](https://fonts.google.com/specimen/Gabarito) et [Familjen Grotesk](https://fonts.google.com/specimen/Familjen+Grotesk) (licence OFL). Icônes : [Lucide](https://lucide.dev) (licence ISC). Noms des emojis : [Emojibase](https://emojibase.dev) (licence MIT).
 
 ## À propos
 
